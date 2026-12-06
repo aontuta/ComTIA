@@ -229,6 +229,10 @@
     transition: background-color 0.3s ease, color 0.3s ease;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+  button, select, input, .plan-row, .domain-item, .fc-inner, .cs-chip, .mock-map-head {
+    touch-action: manipulation;
   }
 
   /* Ambient section-aware pastel mesh backdrop */
@@ -244,6 +248,78 @@
       radial-gradient(640px circle at 50% 94%, var(--sec-bg-1), transparent 62%);
     transition: background 0.45s ease;
   }
+
+  .mobile-theme-btn { display: none; }
+
+  /* Mobile/Tablet Fixed Bottom Navigation Bar */
+  #mobileBottomNav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    background: var(--surface-glass);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-top: 1px solid var(--border);
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] #mobileBottomNav {
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.42);
+  }
+  .mob-tab {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 50px;
+    padding: 4px 2px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.16s var(--ease-spring);
+  }
+  .mob-tab-ico {
+    font-size: 1.15rem;
+    line-height: 1;
+    transition: transform 0.24s var(--ease-spring);
+  }
+  .mob-tab.active {
+    color: var(--sec-accent);
+    background: var(--sec-soft);
+    font-weight: 700;
+  }
+  .mob-tab.active .mob-tab-ico { transform: translateY(-1px) scale(1.12); }
+  .mob-tab:active { transform: scale(0.92); }
+  .mob-badge {
+    position: absolute;
+    top: 3px;
+    right: calc(50% - 19px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(244, 63, 94, 0.4);
+  }
+  .mob-badge.badge-pop { animation: popTap 0.35s var(--ease-spring); }
 
   /* Sticky Frosted Header */
   header {
@@ -638,33 +714,115 @@
   .progress-fill.d3 { background: linear-gradient(90deg, #d97706, #fbbf24); }
   .progress-fill.d4 { background: linear-gradient(90deg, #059669, #34d399); }
 
-  /* Domain breakdown items */
+  /* Expandable 4-Domain Breakdown Accordion Cards */
   .domain-item {
-    padding: 10px 12px;
+    --dom-color: var(--sec-accent);
+    --dom-soft: var(--sec-soft);
+    padding: 0;
     margin-bottom: 10px;
     border-radius: var(--radius-md);
-    border: 1px solid transparent;
-    animation: fadeUp 0.34s var(--ease-spring) both;
-    transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
-  }
-  .domain-item:hover {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--dom-color);
     background: var(--surface-2);
-    border-color: var(--border-strong);
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    animation: fadeUp 0.34s var(--ease-spring) both;
+    transition: transform 0.22s var(--ease-spring), background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  }
+  .domain-item.dom-D1 { --dom-color: #5b5bf6; --dom-soft: rgba(91, 91, 246, 0.11); }
+  .domain-item.dom-D2 { --dom-color: #0284c7; --dom-soft: rgba(2, 132, 199, 0.11); }
+  .domain-item.dom-D3 { --dom-color: #d97706; --dom-soft: rgba(217, 119, 6, 0.12); }
+  .domain-item.dom-D4 { --dom-color: #059669; --dom-soft: rgba(5, 150, 105, 0.11); }
+  [data-theme="dark"] .domain-item.dom-D1 { --dom-color: #818cf8; --dom-soft: rgba(129, 140, 248, 0.16); }
+  [data-theme="dark"] .domain-item.dom-D2 { --dom-color: #38bdf8; --dom-soft: rgba(56, 189, 248, 0.16); }
+  [data-theme="dark"] .domain-item.dom-D3 { --dom-color: #fbbf24; --dom-soft: rgba(251, 191, 36, 0.16); }
+  [data-theme="dark"] .domain-item.dom-D4 { --dom-color: #34d399; --dom-soft: rgba(52, 211, 153, 0.16); }
+
+  .domain-item:hover {
+    background: var(--dom-soft);
+    border-color: var(--dom-color);
     transform: translateY(-1.5px);
   }
+  .domain-item:active { transform: scale(0.985); }
+  .domain-item.is-open {
+    background: var(--dom-soft);
+    border-color: var(--dom-color);
+    box-shadow: 0 6px 20px var(--dom-soft);
+  }
+  .domain-head { padding: 11px 14px; }
   .domain-item-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+  }
+  .domain-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    flex: 1;
+  }
+  .domain-title-txt {
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
   }
   .domain-item-meta {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.82rem;
+    gap: 6px;
+    font-size: 0.78rem;
     color: var(--muted);
+    flex-shrink: 0;
+  }
+  .domain-chevron {
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: transform 0.3s var(--ease-spring), color 0.2s ease;
+  }
+  .domain-item.is-open .domain-chevron {
+    transform: rotate(180deg);
+    color: var(--dom-color);
+  }
+  .domain-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.32s var(--ease-spring), opacity 0.24s ease;
+  }
+  .domain-item.is-open .domain-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .domain-body-inner { overflow: hidden; }
+  .domain-body-pad { padding: 2px 14px 12px; }
+  .domain-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .domain-mini-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 6px;
+    text-align: center;
+  }
+  .domain-mini-stat b { display: block; font-size: 0.9rem; color: var(--text); }
+  .domain-mini-stat span { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+  .domain-topics {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.48;
+    margin: 9px 0 10px;
+  }
+  .domain-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
   }
 
   /* Pill Buttons */
@@ -1143,8 +1301,36 @@
     --cs-soft: var(--sec-soft);
     --cs-grad: var(--sec-grad);
     overflow: hidden;
+    scroll-margin-top: 76px;
     animation: fadeUp 0.36s var(--ease-spring) both;
   }
+  .cs-chips {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 2px;
+  }
+  .cs-chips::-webkit-scrollbar { display: none; }
+  .cs-chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.18s var(--ease-spring), border-color 0.18s, background-color 0.18s, color 0.18s;
+  }
+  .cs-chip:hover { border-color: var(--sec-accent); background: var(--sec-soft); color: var(--sec-accent); transform: translateY(-1px); }
+  .cs-chip:active { transform: scale(0.95); }
   .cs-section:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-hover);
@@ -1295,6 +1481,19 @@
     margin-bottom: 12px;
     border-radius: 18px;
   }
+  .practice-mobile-bar { display: none; }
+  .practice-filters-wrap { display: block; }
+  .practice-filters-inner { overflow: visible; }
+  .mock-map-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: default;
+  }
+  .mock-map-chevron { display: none; transition: transform 0.28s var(--ease-spring); }
+  .mock-map-body { display: block; }
+  .mock-map-inner { overflow: visible; }
   #tab-practice .filters {
     gap: 7px;
     margin-bottom: 0;
@@ -1386,35 +1585,76 @@
     #tab-practice .explanation-box { padding: 9px 12px; margin-bottom: 9px; font-size: 0.84rem; }
   }
 
-  /* ==================== RESPONSIVE BREAKPOINTS ==================== */
-  /* Tablet & Small Laptop (<= 980px) */
-  @media (max-width: 980px) {
-    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .header-inner { padding: 10px 16px; }
-    .nav-pill-wrap {
-      order: 3;
-      width: 100%;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      -webkit-overflow-scrolling: touch;
-      scroll-snap-type: x proximity;
-      justify-content: flex-start;
+  /* ==================== RESPONSIVE BREAKPOINTS (MOBILE & TABLET FIRST) ==================== */
+  /* Tablet & Mobile (<= 1024px): Fixed App Header + Bottom Tab Bar + 2x2 Bento Cards */
+  @media (max-width: 1024px) {
+    .header-inner { padding: 8px 14px; gap: 8px; flex-wrap: nowrap; }
+    .nav-pill-wrap { display: none; }
+    .mobile-theme-btn { display: inline-flex; }
+    #mobileBottomNav { display: grid; }
+    main, body[data-section="practice"] main {
+      padding: 14px 14px calc(86px + env(safe-area-inset-bottom));
     }
-    .nav-pill-wrap::-webkit-scrollbar { display: none; }
-    .tab-btn { scroll-snap-align: center; min-height: 38px; }
+    #toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  }
+
+  /* Tablet Narrow & Mobile (<= 768px) */
+  @media (max-width: 768px) {
+    .stat-card { padding: 13px 10px; border-radius: 18px; }
+    .stat-ico { width: 24px; height: 24px; border-radius: 8px; font-size: 0.78rem; }
+    .stat-label { font-size: 0.72rem; }
+    .stat-val { font-size: clamp(1.12rem, 4.3vw, 1.42rem); margin-top: 4px; }
+    .stat-sub { font-size: 0.68rem; }
+    .ring-stat-row { gap: 8px; }
+    .ring-wrap { width: 46px; height: 46px; }
+    .ring-wrap svg { width: 46px; height: 46px; }
+    .ring-center { font-size: 0.68rem; }
+
+    /* Collapsible Practice Filters on Mobile/Tablet */
+    .practice-mobile-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .practice-mobile-bar .p-counter-pill { margin-right: auto; }
+    .practice-filters-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.3s var(--ease-spring), opacity 0.22s ease, margin-top 0.25s ease;
+    }
+    .practice-filter-card.filters-open .practice-filters-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+    }
+    .practice-filters-inner { overflow: hidden; }
+    #tab-practice #pCounter, #tab-practice #pShuffleBtn { display: none; }
+
+    /* Collapsible Mock Question Map on Mobile/Tablet */
+    .mock-map-head { cursor: pointer; }
+    .mock-map-chevron { display: inline-block; }
+    .mock-map-card.is-open .mock-map-chevron { transform: rotate(180deg); color: var(--sec-accent); }
+    .mock-map-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.3s var(--ease-spring), opacity 0.22s ease;
+    }
+    .mock-map-card.is-open .mock-map-body { grid-template-rows: 1fr; opacity: 1; }
+    .mock-map-inner { overflow: hidden; }
   }
 
   /* Mobile (<= 640px) */
   @media (max-width: 640px) {
-    .header-inner { padding: 8px 12px; gap: 8px; }
-    main { padding: 14px 12px calc(60px + env(safe-area-inset-bottom)); }
-    .card, .fc-face { padding: 16px; border-radius: 20px; }
-    .stat-card { padding: 16px; border-radius: 18px; }
-    .ring-wrap { width: 56px; height: 56px; }
-    .ring-wrap svg { width: 56px; height: 56px; }
-    .ring-center { font-size: 0.76rem; }
+    .header-inner { padding: 8px 12px; }
+    main, body[data-section="practice"] main {
+      padding: 12px 12px calc(84px + env(safe-area-inset-bottom));
+    }
+    .card, .fc-face { padding: 15px; border-radius: 18px; margin-bottom: 14px; }
+    .practice-filter-card { padding: 10px 12px; margin-bottom: 10px; }
 
     .filters {
       display: grid;
@@ -1424,26 +1664,45 @@
     .filters select, .filters input[type="text"] { width: 100%; min-width: 0; }
     .filters .search-input, .filters .btn { grid-column: 1 / -1; width: 100%; }
 
-    .cs-toolbar { flex-direction: column; align-items: stretch; }
+    .cs-toolbar { flex-direction: column; align-items: stretch; gap: 8px; }
     .cs-toolbar .search-input, .cs-toolbar .btn { width: 100%; }
 
     .review-toolbar { flex-direction: column; align-items: stretch; }
-    .review-toolbar .action-group { width: 100%; }
-    .review-toolbar .action-group .btn { flex: 1; }
+    .review-toolbar .action-group { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
 
-    .action-bar { flex-direction: column-reverse; align-items: stretch; }
-    .action-bar > .btn, .action-bar > div > .btn { width: 100%; }
-    .action-group { width: 100%; }
-    .action-group .btn { flex: 1; }
+    /* Thumb-friendly single-row action bar in Practice & Review */
+    #tab-practice .action-bar, #tab-review .action-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 7px;
+      align-items: center;
+    }
+    .action-bar { gap: 8px; }
+    #tab-practice .action-bar .btn, #tab-review .action-bar .btn {
+      padding: 9px 11px;
+      min-height: 40px;
+      font-size: 0.82rem;
+      width: 100%;
+    }
+    #tab-mock #mockActive .action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
 
-    .fc-face { min-height: 240px; }
-    .fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .fc-actions-mid { grid-column: 1 / -1; order: -1; width: 100%; }
-    .fc-actions-mid .btn { flex: 1; }
+    .fc-face { min-height: 230px; }
+    .fc-actions {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 7px;
+      align-items: center;
+    }
+    .fc-actions .btn { padding: 9px 11px; min-height: 40px; font-size: 0.82rem; }
 
-    .plan-desc { padding: 0 14px 10px 14px; }
-    .plan-actions { padding: 0 14px 12px 14px; }
-    #tab-practice .p-counter-pill { grid-column: 1 / -1; text-align: center; }
+    .plan-desc { padding: 0 12px 10px 12px; }
+    .plan-actions { padding: 0 12px 12px 12px; }
+    .domain-body-pad { padding: 2px 12px 12px; }
+    .domain-actions .btn { flex: 1 1 auto; }
 
     /* Convert Cheat Sheet tables into readable cards on phones */
     .cs-table { border: none; border-radius: 0; overflow: visible; }
@@ -1472,9 +1731,11 @@
     .shortcut-bar { display: none; }
   }
 
-  /* Extra Small Mobile (<= 440px) */
-  @media (max-width: 440px) {
-    .grid-4 { grid-template-columns: 1fr; }
+  /* Extra Small Mobile (<= 380px): keep 2x2 bento cards comfortable */
+  @media (max-width: 380px) {
+    .grid-4 { gap: 8px; }
+    .stat-card { padding: 11px 8px; }
+    .ring-stat-row { flex-direction: column; gap: 4px; }
     .filters { grid-template-columns: 1fr; }
     .mock-nav-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
     .mock-num { height: 34px; font-size: 0.76rem; }
@@ -1493,7 +1754,7 @@
   }
 
   @media print {
-    header, #toast, .filters, .cs-toolbar, .shortcut-bar { display: none !important; }
+    header, #mobileBottomNav, #toast, .filters, .cs-toolbar, .practice-mobile-bar, .shortcut-bar { display: none !important; }
     body::before { display: none; }
     .card { box-shadow: none; border: 1px solid #ccc; }
   }
@@ -1506,6 +1767,7 @@
       <span class="brand-badge">Project+ 10-Day</span>
       <span class="brand-text">ติวเข้ม CompTIA Project+</span>
     </div>
+    <button class="icon-btn mobile-theme-btn" id="themeBtnMobile" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด"><span class="theme-ico">🌙</span></button>
     <nav class="nav-pill-wrap" id="mainNav">
       <div id="navSlider"></div>
       <button class="icon-btn" id="themeBtn" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด"><span class="theme-ico">🌙</span></button>
@@ -1543,35 +1805,45 @@
 
   <!-- ==================== TAB 2: PRACTICE ==================== -->
   <section id="tab-practice" class="panel">
-    <div class="card card-accent practice-filter-card">
-      <div class="filters">
-        <select id="pDomain">
-          <option value="ALL">ทุกหมวด (4 หมวด)</option>
-          <option value="D1">หมวด 1: พื้นฐาน PM, องค์กร &amp; ทีม</option>
-          <option value="D2">หมวด 2: เฟส, เอกสาร, จัดซื้อ &amp; สูตร</option>
-          <option value="D3">หมวด 3: ความเสี่ยง, กราฟ &amp; สื่อสาร</option>
-          <option value="D4">หมวด 4: IT, Cloud, Security &amp; ESG</option>
-        </select>
-        <select id="pType">
-          <option value="ALL">ทุกประเภทข้อสอบ</option>
-          <option value="single">เลือกตอบ 1 ข้อ (Single)</option>
-          <option value="multi">เลือกหลายคำตอบ (Multi-select)</option>
-          <option value="unseen">เฉพาะข้อที่ยังไม่เคยทำ</option>
-        </select>
-        <select id="pSource">
-          <option value="ALL">ทุกชุดไฟล์ (1–4)</option>
-          <option value="12">ชุดไฟล์ 1–2 (ID ตัวเลข)</option>
-          <option value="3">ชุดไฟล์ 3 (Q001–Q201)</option>
-          <option value="4">ชุดไฟล์ 4 (Q001–Q120)</option>
-        </select>
-        <select id="pLang">
-          <option value="BOTH">ภาษา: EN + TH (คู่กัน)</option>
-          <option value="EN">ภาษา: EN ล้วน (ฝึกเหมือนสอบจริง)</option>
-          <option value="TH">ภาษา: TH ล้วน</option>
-        </select>
-        <input type="text" id="pSearch" class="search-input" placeholder="🔍 ค้นหาคำสำคัญ เช่น Pareto, SLA, CPI..." />
-        <button class="btn btn-outline btn-sm" id="pShuffleBtn">🔀 สลับข้อ</button>
-        <span id="pCounter" class="p-counter-pill">พบ 0 ข้อ</span>
+    <div class="card card-accent practice-filter-card" id="practiceFilterCard">
+      <div class="practice-mobile-bar">
+        <button class="btn btn-outline btn-sm" id="pFilterToggleBtn" type="button">🔍 ตัวกรอง <span id="pFilterBadge"></span> ▾</button>
+        <span id="pCounterMobile" class="p-counter-pill">พบ 0 ข้อ</span>
+        <button class="btn btn-outline btn-sm" id="pQuickLangBtn" type="button" title="สลับภาษา">EN+TH</button>
+        <button class="btn btn-outline btn-sm" id="pQuickShuffleBtn" type="button" title="สลับลำดับข้อ">🔀</button>
+      </div>
+      <div class="practice-filters-wrap">
+        <div class="practice-filters-inner">
+          <div class="filters">
+            <select id="pDomain">
+              <option value="ALL">ทุกหมวด (4 หมวด)</option>
+              <option value="D1">หมวด 1: พื้นฐาน PM, องค์กร &amp; ทีม</option>
+              <option value="D2">หมวด 2: เฟส, เอกสาร, จัดซื้อ &amp; สูตร</option>
+              <option value="D3">หมวด 3: ความเสี่ยง, กราฟ &amp; สื่อสาร</option>
+              <option value="D4">หมวด 4: IT, Cloud, Security &amp; ESG</option>
+            </select>
+            <select id="pType">
+              <option value="ALL">ทุกประเภทข้อสอบ</option>
+              <option value="single">เลือกตอบ 1 ข้อ (Single)</option>
+              <option value="multi">เลือกหลายคำตอบ (Multi-select)</option>
+              <option value="unseen">เฉพาะข้อที่ยังไม่เคยทำ</option>
+            </select>
+            <select id="pSource">
+              <option value="ALL">ทุกชุดไฟล์ (1–4)</option>
+              <option value="12">ชุดไฟล์ 1–2 (ID ตัวเลข)</option>
+              <option value="3">ชุดไฟล์ 3 (Q001–Q201)</option>
+              <option value="4">ชุดไฟล์ 4 (Q001–Q120)</option>
+            </select>
+            <select id="pLang">
+              <option value="BOTH">ภาษา: EN + TH (คู่กัน)</option>
+              <option value="EN">ภาษา: EN ล้วน (ฝึกเหมือนสอบจริง)</option>
+              <option value="TH">ภาษา: TH ล้วน</option>
+            </select>
+            <input type="text" id="pSearch" class="search-input" placeholder="🔍 ค้นหาคำสำคัญ เช่น Pareto, SLA, CPI..." />
+            <button class="btn btn-outline btn-sm" id="pShuffleBtn">🔀 สลับข้อ</button>
+            <span id="pCounter" class="p-counter-pill">พบ 0 ข้อ</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1652,13 +1924,20 @@
 
   <!-- ==================== TAB 6: CHEAT SHEET ==================== -->
   <section id="tab-cheatsheet" class="panel">
-    <div class="card card-accent cs-toolbar" style="padding:16px 20px;">
+    <div class="card card-accent cs-toolbar" style="padding:14px 18px;">
       <input type="text" id="csSearch" class="search-input" placeholder="🔍 ค้นหาในโพยสรุป เช่น Float, SLA, Pareto, EDRMS, Rule of 7..." />
       <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+      <div class="cs-chips">
+        <button class="cs-chip" type="button" onclick="jumpCheatSheet('cs-formula')">🧮 สูตร &amp; จุดหลอก</button>
+        <button class="cs-chip" type="button" onclick="jumpCheatSheet('cs-d1')">🏢 หมวด 1</button>
+        <button class="cs-chip" type="button" onclick="jumpCheatSheet('cs-d2')">📋 หมวด 2</button>
+        <button class="cs-chip" type="button" onclick="jumpCheatSheet('cs-d3')">📊 หมวด 3</button>
+        <button class="cs-chip" type="button" onclick="jumpCheatSheet('cs-d4')">💻 หมวด 4</button>
+      </div>
     </div>
 
     <div id="csContent">
-      <div class="card cs-section cs-formula">
+      <div class="card cs-section cs-formula" id="cs-formula">
         <h3>🧮 สูตรคำนวณ &amp; จุดหลอกที่ออกสอบบ่อยที่สุด</h3>
         <table class="cs-table">
           <thead><tr><th>สูตร / กฎ</th><th>ความหมาย &amp; วิธีจำ</th></tr></thead>
@@ -1672,7 +1951,7 @@
         </table>
       </div>
 
-      <div class="card cs-section cs-d1">
+      <div class="card cs-section cs-d1" id="cs-d1">
         <h3>🏢 หมวด 1: โครงสร้างองค์กร, บทบาท, ระเบียบวิธี &amp; ความขัดแย้ง</h3>
         <table class="cs-table">
           <thead><tr><th>หัวข้อ</th><th>คีย์เวิร์ดจำแม่น</th></tr></thead>
@@ -1688,7 +1967,7 @@
         </table>
       </div>
 
-      <div class="card cs-section cs-d2">
+      <div class="card cs-section cs-d2" id="cs-d2">
         <h3>📋 หมวด 2: 5 เฟสโครงการ, เอกสารสำคัญ &amp; การจัดซื้อจัดจ้าง</h3>
         <table class="cs-table">
           <thead><tr><th>หัวข้อ</th><th>คีย์เวิร์ดจำแม่น</th></tr></thead>
@@ -1703,7 +1982,7 @@
         </table>
       </div>
 
-      <div class="card cs-section cs-d3">
+      <div class="card cs-section cs-d3" id="cs-d3">
         <h3>📊 หมวด 3: ความเสี่ยง, กราฟคุณภาพ, การสื่อสาร &amp; Change Control</h3>
         <table class="cs-table">
           <thead><tr><th>หัวข้อ</th><th>คีย์เวิร์ดจำแม่น</th></tr></thead>
@@ -1717,7 +1996,7 @@
         </table>
       </div>
 
-      <div class="card cs-section cs-d4">
+      <div class="card cs-section cs-d4" id="cs-d4">
         <h3>💻 หมวด 4: พื้นฐาน IT, Cloud, Testing, Security &amp; ESG</h3>
         <table class="cs-table">
           <thead><tr><th>หัวข้อ</th><th>คีย์เวิร์ดจำแม่น</th></tr></thead>
@@ -1733,6 +2012,15 @@
     </div>
   </section>
 </main>
+
+<nav id="mobileBottomNav" aria-label="เมนูหลัก">
+  <button class="mob-tab active" data-tab="dashboard"><span class="mob-tab-ico">📊</span><span>แผน</span></button>
+  <button class="mob-tab" data-tab="practice"><span class="mob-tab-ico">🎯</span><span>ฝึกสอบ</span></button>
+  <button class="mob-tab" data-tab="mock"><span class="mob-tab-ico">⏱️</span><span>จำลอง</span></button>
+  <button class="mob-tab" data-tab="review"><span class="mob-tab-ico">❌</span><span>ซ่อมผิด</span><span class="mob-badge" id="errBadgeMobile" style="display:none">0</span></button>
+  <button class="mob-tab" data-tab="flashcards"><span class="mob-tab-ico">🃏</span><span>การ์ด</span></button>
+  <button class="mob-tab" data-tab="cheatsheet"><span class="mob-tab-ico">📌</span><span>โพย</span></button>
+</nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -19222,10 +19510,10 @@ const QUESTIONS = [
 ];
 
 const DOMAIN_META = {
-  D1: { name: 'หมวด 1: พื้นฐาน PM, องค์กร & ทีม', short: 'หมวด 1 (PM & ทีม)', cls: 'd1' },
-  D2: { name: 'หมวด 2: เฟส, เอกสาร, จัดซื้อ & คำนวณ', short: 'หมวด 2 (เฟส & สูตร)', cls: 'd2' },
-  D3: { name: 'หมวด 3: ความเสี่ยง, กราฟ & สื่อสาร', short: 'หมวด 3 (ความเสี่ยง & กราฟ)', cls: 'd3' },
-  D4: { name: 'หมวด 4: IT, Cloud, Security & ESG', short: 'หมวด 4 (IT & Security)', cls: 'd4' }
+  D1: { name: 'หมวด 1: พื้นฐาน PM, องค์กร & ทีม', short: 'หมวด 1 (PM & ทีม)', cls: 'd1', topics: 'Project vs Program/Portfolio, โครงสร้าง Matrix, PMO 3 ระดับ, Sponsor/CCB/Scrum Master, Waterfall/Scrum/Kanban/XP, Tuckman & Conflict Resolution' },
+  D2: { name: 'หมวด 2: เฟส, เอกสาร, จัดซื้อ & คำนวณ', short: 'หมวด 2 (เฟส & สูตร)', cls: 'd2', topics: '5 เฟส (Discovery → Closing), Charter/WBS/RACI, RFI/RFP/RFQ/SOW/MSA, สัญญา 4 แบบ, SLA vs Warranty, CapEx/OpEx, Float/CPI/SPI/SV' },
+  D3: { name: 'หมวด 3: ความเสี่ยง, กราฟ & สื่อสาร', short: 'หมวด 3 (ความเสี่ยง & กราฟ)', cls: 'd3', topics: 'Defect/Issue/Risk, Risk Responses, Pareto/Fishbone/Scatter/Control Chart (Rule of 7)/EMV/RTM, Change Control 6 ขั้น, Sync vs Async' },
+  D4: { name: 'หมวด 4: IT, Cloud, Security & ESG', short: 'หมวด 4 (IT & Security)', cls: 'd4', topics: 'ERP/CRM/CMS/EDRMS/BI, IaaS/PaaS/SaaS, Three-tier, Dev→QA→Staging→Prod, Smoke/Regression/UAT, PII/PHI/PCI-DSS, Least Privilege/MFA, ESG' }
 };
 
 const TEN_DAY_PLAN = [
@@ -19298,36 +19586,40 @@ function spawnBurst(x, y) {
 function applyTheme() {
   const isDark = state.theme === 'dark';
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  const btn = document.getElementById('themeBtn');
-  if (btn) {
+  const label = isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด';
+  ['themeBtn', 'themeBtnMobile'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
     const ico = btn.querySelector('.theme-ico');
     if (ico) ico.textContent = isDark ? '☀️' : '🌙';
-    const label = isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด';
     btn.title = label;
     btn.setAttribute('aria-label', label);
-  }
+  });
 }
 
-document.getElementById('themeBtn').addEventListener('click', () => {
+function toggleTheme() {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
-  const ico = document.querySelector('#themeBtn .theme-ico');
-  if (ico) {
+  document.querySelectorAll('.icon-btn .theme-ico').forEach(ico => {
     ico.classList.remove('spin');
     void ico.offsetWidth;
     ico.classList.add('spin');
     setTimeout(() => ico.classList.remove('spin'), 420);
-  }
+  });
   applyTheme();
   saveState();
   showToast(state.theme === 'dark' ? '🌙 เปลี่ยนเป็นโหมดมืดแล้ว' : '☀️ เปลี่ยนเป็นโหมดสว่างแล้ว');
-});
+}
+
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+const themeBtnMob = document.getElementById('themeBtnMobile');
+if (themeBtnMob) themeBtnMob.addEventListener('click', toggleTheme);
 
 // Gliding Nav Pill Slider
 function updateNavSlider() {
   const nav = document.getElementById('mainNav');
   const slider = document.getElementById('navSlider');
   const active = nav ? nav.querySelector('.tab-btn.active') : null;
-  if (!nav || !slider || !active) return;
+  if (!nav || !slider || !active || nav.offsetParent === null) return;
   slider.style.width = active.offsetWidth + 'px';
   slider.style.height = active.offsetHeight + 'px';
   slider.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
@@ -19335,37 +19627,34 @@ function updateNavSlider() {
 
 function switchTab(tabId) {
   document.body.dataset.section = tabId;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-btn, .mob-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
-  requestAnimationFrame(() => {
-    updateNavSlider();
-    const act = document.querySelector('#mainNav .tab-btn.active');
-    if (act && window.innerWidth <= 980) {
-      act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
-  });
-  if (window.scrollY > 140) window.scrollTo({ top: 0, behavior: 'smooth' });
+  requestAnimationFrame(updateNavSlider);
+  if (window.scrollY > 80) window.scrollTo({ top: 0, behavior: 'smooth' });
   if (tabId === 'dashboard') renderDashboard();
   if (tabId === 'practice') renderPracticeQuestion('none');
   if (tabId === 'review') renderReview('none');
   if (tabId === 'flashcards') renderFlashcard('none');
 }
 
-document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+document.querySelectorAll('.tab-btn, .mob-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 window.addEventListener('resize', () => requestAnimationFrame(updateNavSlider));
 
 let lastErrCount = -1;
 function updateBadges() {
   const errCount = Object.keys(state.wrongSet).length;
   const bookCount = Object.keys(state.bookmarks).length;
-  const badge = document.getElementById('errBadge');
-  badge.textContent = errCount;
-  badge.style.display = errCount > 0 ? 'inline-block' : 'none';
-  if (lastErrCount !== -1 && errCount !== lastErrCount && errCount > 0) {
-    badge.classList.remove('badge-pop');
-    void badge.offsetWidth;
-    badge.classList.add('badge-pop');
-  }
+  ['errBadge', 'errBadgeMobile'].forEach(id => {
+    const badge = document.getElementById(id);
+    if (!badge) return;
+    badge.textContent = errCount;
+    badge.style.display = errCount > 0 ? 'inline-block' : 'none';
+    if (lastErrCount !== -1 && errCount !== lastErrCount && errCount > 0) {
+      badge.classList.remove('badge-pop');
+      void badge.offsetWidth;
+      badge.classList.add('badge-pop');
+    }
+  });
   lastErrCount = errCount;
   const rw = document.getElementById('revWrongCount');
   const rb = document.getElementById('revBookCount');
@@ -19376,6 +19665,7 @@ function updateBadges() {
 
 // ==================== DASHBOARD ====================
 const openPlanDays = new Set();
+const openDomains = new Set();
 
 function renderDashboard() {
   const quizQs = QUESTIONS.filter(q => q.type !== 'matching');
@@ -19448,21 +19738,42 @@ function renderDashboard() {
     const qs = quizQs.filter(q => q.domain === d);
     const dDone = qs.filter(q => state.answered[q.uid]);
     const dCorr = dDone.filter(q => state.answered[q.uid].correct);
+    const dErr = qs.filter(q => state.wrongSet[q.uid]).length;
     const dAcc = dDone.length ? Math.round(dCorr.length / dDone.length * 100) : 0;
     const dPct = Math.round(dDone.length / qs.length * 100);
+    const isOpen = openDomains.has(d);
     domHtml += `
-      <div class="domain-item" style="animation-delay:${idx * 0.04}s">
-        <div class="domain-item-head">
-          <div>
-            <span class="pill ${DOMAIN_META[d].cls}">${d}</span>
-            <strong style="margin-left:6px; font-size:0.92rem;">${DOMAIN_META[d].name.replace(/^หมวด \d: /, '')}</strong>
+      <div class="domain-item dom-${d} ${isOpen ? 'is-open' : ''}" style="animation-delay:${idx * 0.04}s" onclick="toggleDomainCard('${d}', this)" role="button" tabindex="0" aria-expanded="${isOpen}">
+        <div class="domain-head">
+          <div class="domain-item-head">
+            <div class="domain-title-wrap">
+              <span class="pill ${DOMAIN_META[d].cls}">${d}</span>
+              <span class="domain-title-txt">${DOMAIN_META[d].name.replace(/^หมวด \d: /, '')}</span>
+            </div>
+            <div class="domain-item-meta">
+              <span><b>${dDone.length}/${qs.length}</b> · <b>${dAcc}%</b></span>
+              <span class="domain-chevron">▾</span>
+            </div>
           </div>
-          <div class="domain-item-meta">
-            <span>ทำแล้ว ${dDone.length}/${qs.length} · ถูก <b>${dAcc}%</b></span>
-            <button class="btn btn-outline btn-sm" style="padding:4px 11px;" onclick="startDomainPractice('${d}')">ฝึกหมวดนี้</button>
+          <div class="progress-wrap"><div class="progress-fill ${DOMAIN_META[d].cls}" style="width:0%" data-target-width="${dPct}%"></div></div>
+        </div>
+        <div class="domain-body">
+          <div class="domain-body-inner">
+            <div class="domain-body-pad">
+              <div class="domain-mini-stats">
+                <div class="domain-mini-stat"><b>${dDone.length} / ${qs.length}</b><span>ทำแล้ว (เหลือ ${qs.length - dDone.length})</span></div>
+                <div class="domain-mini-stat"><b>${dCorr.length} ข้อ (${dAcc}%)</b><span>ตอบถูก</span></div>
+                <div class="domain-mini-stat"><b style="color:${dErr>0?'var(--danger)':'var(--success)'}">${dErr} ข้อ</b><span>รอซ่อม</span></div>
+              </div>
+              <div class="domain-topics">📌 <b>หัวข้อสำคัญ:</b> ${DOMAIN_META[d].topics}</div>
+              <div class="domain-actions">
+                <button class="btn btn-sm" onclick="event.stopPropagation(); startDomainPractice('${d}')">🎯 ฝึกหมวดนี้</button>
+                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); startDomainMock('${d}')">⏱️ จำลองสอบ</button>
+                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); startDomainFlashcards('${d}')">🃏 การ์ด</button>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="progress-wrap"><div class="progress-fill ${DOMAIN_META[d].cls}" style="width:0%" data-target-width="${dPct}%"></div></div>
       </div>
     `;
   });
@@ -19503,6 +19814,29 @@ function renderDashboard() {
       if (ring) ring.style.strokeDashoffset = ring.dataset.targetOffset;
     });
   });
+}
+
+function toggleDomainCard(dom, el) {
+  const willOpen = !openDomains.has(dom);
+  if (willOpen) openDomains.add(dom);
+  else openDomains.delete(dom);
+  if (el) {
+    el.classList.toggle('is-open', willOpen);
+    el.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  }
+}
+
+function startDomainMock(domain) {
+  document.getElementById('mockDomain').value = domain;
+  clearInterval(mockTimer);
+  resetMockUI();
+  switchTab('mock');
+}
+
+function startDomainFlashcards(domain) {
+  document.getElementById('fcDomain').value = domain;
+  rebuildFlashcards(false);
+  switchTab('flashcards');
 }
 
 function togglePlanCard(day, el) {
@@ -19596,15 +19930,55 @@ function shuffleArray(arr) {
 document.getElementById('pSearch').addEventListener('input', () => rebuildPracticeList(false));
 document.getElementById('pShuffleBtn').addEventListener('click', () => rebuildPracticeList(true));
 
+const pFilterToggleBtn = document.getElementById('pFilterToggleBtn');
+if (pFilterToggleBtn) {
+  pFilterToggleBtn.addEventListener('click', () => {
+    const card = document.getElementById('practiceFilterCard');
+    if (card) card.classList.toggle('filters-open');
+  });
+}
+const pQuickShuffleBtn = document.getElementById('pQuickShuffleBtn');
+if (pQuickShuffleBtn) pQuickShuffleBtn.addEventListener('click', () => rebuildPracticeList(true));
+const pQuickLangBtn = document.getElementById('pQuickLangBtn');
+if (pQuickLangBtn) {
+  pQuickLangBtn.addEventListener('click', () => {
+    const sel = document.getElementById('pLang');
+    const order = ['BOTH', 'EN', 'TH'];
+    sel.value = order[(order.indexOf(sel.value) + 1) % order.length];
+    renderPracticeQuestion('none');
+  });
+}
+
+function syncPracticeMetaUI(counterText) {
+  const cnt = document.getElementById('pCounter');
+  const cntMob = document.getElementById('pCounterMobile');
+  if (cnt) cnt.textContent = counterText;
+  if (cntMob) cntMob.textContent = pList.length ? `${pIdx + 1}/${pList.length}` : '0 ข้อ';
+
+  const langBtn = document.getElementById('pQuickLangBtn');
+  if (langBtn) {
+    const l = document.getElementById('pLang').value;
+    langBtn.textContent = l === 'BOTH' ? 'EN+TH' : l;
+  }
+  const fBadge = document.getElementById('pFilterBadge');
+  if (fBadge) {
+    let activeCount = 0;
+    if (document.getElementById('pDomain').value !== 'ALL') activeCount++;
+    if (document.getElementById('pType').value !== 'ALL') activeCount++;
+    if (document.getElementById('pSource').value !== 'ALL') activeCount++;
+    if (document.getElementById('pSearch').value.trim()) activeCount++;
+    fBadge.textContent = activeCount ? `(${activeCount})` : '';
+  }
+}
+
 function escapeHtml(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 function renderPracticeQuestion(animDir = 'none') {
   const box = document.getElementById('practiceContainer');
-  const cnt = document.getElementById('pCounter');
   if (pList.length === 0) {
-    cnt.textContent = 'ไม่พบข้อสอบตามเงื่อนไขที่เลือก';
+    syncPracticeMetaUI('ไม่พบข้อสอบตามเงื่อนไขที่เลือก');
     box.innerHTML = `<div class="card" style="text-align:center; padding:44px; color:var(--muted);">ไม่พบข้อสอบตามตัวกรองที่เลือก ลองเปลี่ยนตัวกรองด้านบนดูนะครับ</div>`;
     return;
   }
@@ -19612,7 +19986,7 @@ function renderPracticeQuestion(animDir = 'none') {
   const lang = document.getElementById('pLang').value;
   const isBook = !!state.bookmarks[q.uid];
   const enterOpts = animDir !== 'none';
-  cnt.textContent = `ข้อที่ ${pIdx + 1} / ${pList.length} (รหัส: ${q.uid})`;
+  syncPracticeMetaUI(`ข้อที่ ${pIdx + 1} / ${pList.length} (รหัส: ${q.uid})`);
 
   let optsHtml = '';
   q.options.forEach((o, idx) => {
@@ -19667,16 +20041,12 @@ function renderPracticeQuestion(animDir = 'none') {
       ${expHtml}
 
       <div class="action-bar">
-        <div class="action-group">
-          <button class="btn btn-outline" onclick="navPractice(-1)" ${pIdx === 0 ? 'disabled' : ''}>← ข้อก่อนหน้า</button>
-          <button class="btn btn-outline" onclick="navPractice(1)" ${pIdx === pList.length - 1 ? 'disabled' : ''}>ข้อถัดไป →</button>
-        </div>
-        <div>
-          ${!pChecked
-            ? `<button class="btn" id="checkPracticeBtn" onclick="checkPractice(event)" ${pSelected.size === 0 ? 'disabled' : ''}>ตรวจคำตอบ (Enter)</button>`
-            : `<button class="btn btn-success" onclick="navPractice(1)" ${pIdx === pList.length - 1 ? 'disabled' : ''}>ไปข้อถัดไป →</button>`
-          }
-        </div>
+        <button class="btn btn-outline" onclick="navPractice(-1)" ${pIdx === 0 ? 'disabled' : ''}>← ก่อนหน้า</button>
+        ${!pChecked
+          ? `<button class="btn" id="checkPracticeBtn" onclick="checkPractice(event)" ${pSelected.size === 0 ? 'disabled' : ''}>ตรวจคำตอบ</button>`
+          : `<button class="btn btn-success" onclick="navPractice(1)" ${pIdx === pList.length - 1 ? 'disabled' : ''}>ไปข้อถัดไป →</button>`
+        }
+        <button class="btn btn-outline" onclick="navPractice(1)" ${pIdx === pList.length - 1 ? 'disabled' : ''}>ถัดไป →</button>
       </div>
     </div>
   `;
@@ -19786,6 +20156,12 @@ let mockIdx = 0;
 let mockTimer = null;
 let mockSecLeft = 0;
 let mockLangMode = 'BOTH';
+let mockMapOpen = false;
+
+function toggleMockMap(card) {
+  mockMapOpen = !mockMapOpen;
+  if (card) card.classList.toggle('is-open', mockMapOpen);
+}
 
 document.getElementById('startMockBtn').addEventListener('click', startMock);
 
@@ -19876,9 +20252,16 @@ function renderMockQuestion(animDir = 'none') {
       </div>
     </div>
 
-    <div class="card">
-      <div style="font-size:0.84rem; color:var(--muted); font-weight:600;">แผนผังข้อสอบ (คลิกกระโดดไปข้อที่ต้องการได้)</div>
-      <div class="mock-nav-grid">${navHtml}</div>
+    <div class="card mock-map-card ${mockMapOpen ? 'is-open' : ''}">
+      <div class="mock-map-head" onclick="toggleMockMap(this.parentElement)">
+        <div style="font-size:0.84rem; color:var(--muted); font-weight:600;">🗺️ แผนผังข้อสอบ (${answeredCount}/${mockQs.length} ข้อ)</div>
+        <span class="mock-map-chevron">▾</span>
+      </div>
+      <div class="mock-map-body">
+        <div class="mock-map-inner">
+          <div class="mock-nav-grid">${navHtml}</div>
+        </div>
+      </div>
     </div>
   `;
 }
@@ -20079,14 +20462,12 @@ function renderReview(animDir = 'none') {
       <div class="options-list">${optsHtml}</div>
       ${expHtml}
       <div class="action-bar">
-        <div class="action-group">
-          <button class="btn btn-outline" onclick="navRev(-1)" ${revIdx===0?'disabled':''}>← ก่อนหน้า</button>
-          <button class="btn btn-outline" onclick="navRev(1)" ${revIdx>=revList.length-1?'disabled':''}>ถัดไป →</button>
-        </div>
+        <button class="btn btn-outline" onclick="navRev(-1)" ${revIdx===0?'disabled':''}>← ก่อนหน้า</button>
         ${!revChecked
           ? `<button class="btn" onclick="checkRev(event)" ${revSel.size===0?'disabled':''}>ตรวจคำตอบ</button>`
-          : `<button class="btn btn-outline" onclick="resetRevCurrent()">ลองตอบข้อนี้ใหม่</button>`
+          : `<button class="btn btn-outline" onclick="resetRevCurrent()">ตอบใหม่</button>`
         }
+        <button class="btn btn-outline" onclick="navRev(1)" ${revIdx>=revList.length-1?'disabled':''}>ถัดไป →</button>
       </div>
     </div>
   `;
@@ -20191,12 +20572,10 @@ function renderFlashcard(animDir = 'none') {
       </div>
     </div>
     <div class="fc-actions">
-      <button class="btn btn-outline" onclick="navFc(-1)" ${fcIdx===0?'disabled':''}>← การ์ดก่อนหน้า</button>
-      <div class="fc-actions-mid">
-        <button class="btn" onclick="flipFlashcard()">🔄 พลิกการ์ด</button>
-        <button class="btn btn-outline" onclick="markFcNeedReview('${q.uid}')">⭐ ปักหมุดทวนซ้ำ</button>
-      </div>
-      <button class="btn btn-outline" onclick="navFc(1)" ${fcIdx===fcList.length-1?'disabled':''}>การ์ดถัดไป →</button>
+      <button class="btn btn-outline" onclick="navFc(-1)" ${fcIdx===0?'disabled':''}>←</button>
+      <button class="btn" onclick="flipFlashcard()">🔄 พลิกการ์ด</button>
+      <button class="btn btn-outline" onclick="markFcNeedReview('${q.uid}')" title="ปักหมุดทวนซ้ำ">⭐</button>
+      <button class="btn btn-outline" onclick="navFc(1)" ${fcIdx===fcList.length-1?'disabled':''}>→</button>
     </div>
   `;
 }
@@ -20218,6 +20597,39 @@ function markFcNeedReview(uid) {
   saveState();
   showToast('⭐ ปักหมุดการ์ดนี้ไว้ทวนซ้ำแล้ว');
   navFc(1);
+}
+
+// Touch swipe on Flashcards
+(function initFcSwipe() {
+  const fcBox = document.getElementById('flashcardContainer');
+  if (!fcBox) return;
+  let sx = 0, sy = 0;
+  fcBox.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  fcBox.addEventListener('touchend', (e) => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      navFc(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
+
+function jumpCheatSheet(id) {
+  const csInput = document.getElementById('csSearch');
+  if (csInput && csInput.value.trim()) {
+    csInput.value = '';
+    document.querySelectorAll('#csContent .cs-section').forEach(sec => {
+      sec.style.display = '';
+      sec.querySelectorAll('tbody tr').forEach(tr => { tr.style.display = ''; });
+    });
+  }
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ==================== CHEAT SHEET SEARCH ====================
