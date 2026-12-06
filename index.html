@@ -357,7 +357,7 @@
     align-items: center;
     gap: 8px;
     font-weight: 800;
-    font-size: clamp(0.86rem, 1.15vw, 0.96rem);
+    font-size: clamp(0.76rem, 3.1vw, 0.96rem);
     letter-spacing: -0.01em;
     min-width: 0;
     flex-shrink: 1;
@@ -370,9 +370,9 @@
   .brand-badge {
     background: var(--sec-grad);
     color: #fff;
-    padding: 4px 10px;
+    padding: 4px 9px;
     border-radius: 999px;
-    font-size: 0.71rem;
+    font-size: clamp(0.64rem, 2.3vw, 0.71rem);
     font-weight: 700;
     letter-spacing: 0.3px;
     box-shadow: 0 4px 14px var(--sec-glow);
@@ -645,6 +645,8 @@
   }
   .stat-card:hover .stat-ico { transform: scale(1.12) rotate(-6deg); }
   .stat-card:active { transform: translateY(-1px) scale(0.985); }
+  .stat-card.is-clickable { cursor: pointer; }
+  .stat-card.is-clickable:hover { border-color: var(--tone-color); }
   .stat-card:nth-child(1) { animation-delay: 0.02s; }
   .stat-card:nth-child(2) { animation-delay: 0.07s; }
   .stat-card:nth-child(3) { animation-delay: 0.12s; }
@@ -690,9 +692,9 @@
     flex-shrink: 0;
     transition: transform 0.24s var(--ease-spring);
   }
-  .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-  .stat-val { font-size: clamp(1.12rem, 1.8vw, 1.38rem); font-weight: 800; margin-top: 3px; letter-spacing: -0.02em; line-height: 1.25; }
-  .stat-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .stat-label { font-size: clamp(0.65rem, 2.5vw, 0.76rem); color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .stat-val { font-size: clamp(1.02rem, 3.8vw, 1.36rem); font-weight: 800; margin-top: 3px; letter-spacing: -0.02em; line-height: 1.25; white-space: nowrap; }
+  .stat-sub { font-size: clamp(0.62rem, 2.3vw, 0.72rem); color: var(--muted); margin-top: 2px; white-space: nowrap; }
   .stat-card .progress-wrap { width: 100%; }
 
   /* SVG Ring Gauge */
@@ -794,21 +796,24 @@
     margin-bottom: 5px;
   }
   .domain-card-acc {
-    font-size: 0.78rem;
+    font-size: clamp(0.68rem, 2.5vw, 0.78rem);
     font-weight: 800;
     color: var(--dom-color);
+    white-space: nowrap;
   }
   .domain-card-name {
     font-weight: 700;
-    font-size: 0.82rem;
+    font-size: clamp(0.58rem, 2.55vw, 0.82rem);
     line-height: 1.3;
+    letter-spacing: -0.015em;
     color: var(--text);
     margin-bottom: 3px;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
   }
   .domain-card-sub {
-    font-size: 0.72rem;
+    font-size: clamp(0.64rem, 2.4vw, 0.72rem);
     color: var(--muted);
+    white-space: nowrap;
   }
   .dash-domain-actions {
     display: flex;
@@ -1419,18 +1424,111 @@
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }
-  .fc-actions {
+  .fc-toolbar-card {
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+  }
+  .fc-toolbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
+    gap: 7px;
+    flex-wrap: nowrap;
+  }
+  .fc-toolbar select {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 7px 10px;
+    min-height: 36px;
+    font-size: clamp(0.74rem, 2.7vw, 0.84rem);
+  }
+  .fc-toolbar .q-ico-btn {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    font-size: 0.92rem;
+  }
+  .fc-toolbar .p-counter-pill {
+    padding: 5px 10px;
+    font-size: clamp(0.7rem, 2.5vw, 0.78rem);
+    flex-shrink: 0;
+  }
+  .fc-nav-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
     gap: 10px;
   }
-  .fc-actions-mid {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+  .fc-nav-btn {
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: clamp(0.76rem, 2.8vw, 0.88rem);
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .fc-nav-prev {
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+  .fc-nav-prev:hover:not(:disabled) {
+    border-color: var(--sec-accent);
+    color: var(--sec-accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+  .fc-nav-next {
+    background: var(--sec-grad);
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 18px var(--sec-glow);
+  }
+  .fc-nav-next:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px var(--sec-glow);
+  }
+  .fc-nav-arrow {
+    display: inline-block;
+    transition: transform 0.2s var(--ease-spring);
+  }
+  .fc-nav-prev:hover:not(:disabled) .fc-nav-arrow { transform: translateX(-3px); }
+  .fc-nav-next:hover:not(:disabled) .fc-nav-arrow { transform: translateX(3px); }
+  .fc-nav-btn:active:not(:disabled) { transform: scale(0.96); }
+  .fc-nav-btn:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
+  .fc-nav-prog {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 60px;
+  }
+  .fc-nav-track {
+    width: 60px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .fc-nav-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--sec-grad);
+    transition: width 0.35s var(--ease-spring);
+  }
+  .fc-nav-txt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
   }
 
   /* Mock Exam Grid & Urgent Clock */
@@ -1570,6 +1668,7 @@
     padding: 10px 13px;
     text-align: left;
     vertical-align: top;
+    line-height: 1.72;
     overflow-wrap: anywhere;
   }
   .cs-table th:last-child, .cs-table td:last-child { border-right: none; }
@@ -1871,13 +1970,7 @@
     }
 
     .fc-face { min-height: 230px; }
-    .fc-actions {
-      display: grid;
-      grid-template-columns: auto 1fr auto auto;
-      gap: 7px;
-      align-items: center;
-    }
-    .fc-actions .btn { padding: 9px 11px; min-height: 40px; font-size: 0.82rem; }
+    .fc-nav-btn { min-height: 42px; padding: 9px 10px; }
 
     .plan-desc { padding: 0 12px 8px 12px; }
     .plan-actions { padding: 0 12px 10px 12px; }
@@ -1917,7 +2010,9 @@
   /* Extra Small Mobile (<= 380px): keep 2x2 bento cards comfortable */
   @media (max-width: 380px) {
     .grid-4 { gap: 8px; }
-    .stat-card { padding: 11px 8px; }
+    .stat-card { padding: 10px 7px; }
+    .domain-card { padding: 9px 8px; }
+    .domain-card-name { font-size: 0.57rem; }
     .ring-stat-row { flex-direction: column; gap: 4px; }
     .filters { grid-template-columns: 1fr; }
     .mock-nav-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
@@ -2089,17 +2184,18 @@
 
   <!-- ==================== TAB 5: FLASHCARDS ==================== -->
   <section id="tab-flashcards" class="panel">
-    <div class="card card-accent" style="padding:16px 20px;">
-      <div class="filters" style="margin-bottom:0;">
+    <div class="card card-accent fc-toolbar-card">
+      <div class="fc-toolbar">
         <select id="fcDomain">
-          <option value="ALL">ทุกหมวด (รวมข้อจับคู่ Matching)</option>
-          <option value="D1">หมวด 1: พื้นฐาน PM, องค์กร &amp; ทีม</option>
-          <option value="D2">หมวด 2: เฟส, เอกสาร, จัดซื้อ &amp; สูตร</option>
+          <option value="ALL">ทุกหมวด (รวม Matching)</option>
+          <option value="D1">หมวด 1: PM, องค์กร &amp; ทีม</option>
+          <option value="D2">หมวด 2: เฟส, เอกสาร &amp; สูตร</option>
           <option value="D3">หมวด 3: ความเสี่ยง, กราฟ &amp; สื่อสาร</option>
-          <option value="D4">หมวด 4: IT, Cloud, Security &amp; ESG</option>
+          <option value="D4">หมวด 4: IT, Cloud &amp; Security</option>
         </select>
-        <button class="btn btn-outline btn-sm" id="fcShuffleBtn">🔀 สลับการ์ด</button>
-        <span id="fcCounter" style="margin-left:auto; color:var(--muted); font-size:0.86rem;"></span>
+        <button class="q-ico-btn" id="fcBookFilterBtn" type="button" onclick="toggleFcBookmarkFilter()" title="ดูเฉพาะการ์ดที่ปักหมุดไว้" aria-label="ดูเฉพาะการ์ดที่ปักหมุดไว้">⭐</button>
+        <button class="q-ico-btn" id="fcShuffleBtn" type="button" title="สลับการ์ด" aria-label="สลับการ์ด">🔀</button>
+        <span id="fcCounter" class="p-counter-pill">1/540</span>
       </div>
     </div>
     <div id="flashcardContainer"></div>
@@ -2130,8 +2226,8 @@
           <thead><tr><th>สูตร / กฎ</th><th>ความหมาย &amp; วิธีจำ</th></tr></thead>
           <tbody>
             <tr><td><code>Float (Slack) = LS - ES</code> หรือ <code>LF - EF</code></td><td>เวลาที่งานล่าช้าได้โดยไม่กระทบวันจบ (เอา <b>Start ลบ Start</b> หรือ <b>Finish ลบ Finish</b> — อย่าสับสนกับ Duration = <code>EF - ES</code>!)</td></tr>
-            <tr><td><code>SV = EV - PV</code></td><td>Schedule Variance: <b>ค่าบวก (&gt; 0) = เร็วกว่าแผน</b> / ค่าลบ (&lt; 0) = ช้ากว่าแผน</td></tr>
-            <tr><td><code>SPI = EV / PV</code> &nbsp;|&nbsp; <code>CPI = EV / AC</code></td><td>จำกฎเดียว: <b>&gt; 1.0 = ดีเสมอ</b> (เร็วกว่าแผน / ประหยัดงบ Under budget) &nbsp;|&nbsp; <b>&lt; 1.0 = แย่เสมอ</b> (ช้า / เกินงบ)</td></tr>
+            <tr><td><code>SV = EV - PV</code></td><td>Schedule Variance: <b>ค่าบวก (&gt; 0) = เร็วกว่าแผน</b><br>ค่าลบ (&lt; 0) = ช้ากว่าแผน</td></tr>
+            <tr><td><code>SPI = EV / PV</code><br><code>CPI = EV / AC</code></td><td>จำกฎเดียว: <b>&gt; 1.0 = ดีเสมอ</b> (เร็วกว่าแผน / ประหยัดงบ Under budget)<br><b>&lt; 1.0 = แย่เสมอ</b> (ช้า / เกินงบ)</td></tr>
             <tr><td><b>Critical Path</b></td><td>เส้นทางที่ <b>ยาวที่สุด</b> ใน Network Diagram (Slack = 0; งานบนเส้นนี้ช้า = โครงการช้าทันที)</td></tr>
             <tr><td><b>Milestone</b></td><td>กิจกรรมที่มีระยะเวลาเท่ากับ <b>0 (Zero duration)</b> ใช้เป็นจุดหลักสำคัญรายงานผู้บริหาร</td></tr>
           </tbody>
@@ -2143,13 +2239,13 @@
         <table class="cs-table">
           <thead><tr><th>หัวข้อ</th><th>คีย์เวิร์ดจำแม่น</th></tr></thead>
           <tbody>
-            <tr><td><b>Project / Program / Portfolio</b></td><td><b>Project</b> = ชั่วคราวมีเริ่ม-จบ | <b>Program</b> = หลายโครงการที่<b>เกี่ยวข้องกัน</b> | <b>Portfolio</b> = รวมโครงการ+โปรแกรม (จะเกี่ยวหรือไม่เกี่ยวก็ได้)</td></tr>
-            <tr><td><b>โครงสร้างองค์กร</b></td><td>อำนาจ PM: <code>Functional</code> (แทบไม่มี) → <code>Weak Matrix</code> (ต่ำ) → <code>Balanced Matrix</code> (ต่ำ-ปานกลาง) → <code>Strong Matrix</code> (ปานกลาง-สูง) → <code>Projectized</code> (สูงสุด)<br>ใน Matrix คนไม่พอ → <b>เจรจากับ Functional Manager</b> | ปิดงาน Functional → แจ้ง Functional Manager ปล่อยคน</td></tr>
-            <tr><td><b>PMO 3 ระดับ</b></td><td><code>Supportive</code> (คุมต่ำ/คำปรึกษา) | <code>Controlling</code> (<b>คุมปานกลาง</b> — เทมเพลต, Framework, Governance) | <code>Directive</code> (<b>คุมระดับสูง</b>)</td></tr>
-            <tr><td><b>บทบาทสำคัญ</b></td><td><b>Sponsor</b> = อนุมัติเงิน/Charter/เกณฑ์ความสำเร็จ (ไม่ทำงานธุรการ) | <b>Steering Committee</b> = แก้ปัญหาที่ Escalate และนโยบาย | <b>CCB</b> = อนุมัติ Change Request | <b>Scrum Master</b> = แปลความต้องการ/สื่อสาร/ขจัดอุปสรรค | <b>Product Owner</b> = จัดลำดับ Backlog</td></tr>
-            <tr><td><b>Methodologies</b></td><td><b>Waterfall</b> = เฟสเส้นตรง สเปกนิ่ง เน้นเฉพาะทาง | <b>PRINCE2</b> = โครงสร้างเข้ม เอกสารทางการ | <b>Scrum</b> = ทีมจัดการตัวเอง (ยังมีผู้นำคือ SM) รอบ 7–30 วัน | <b>Kanban</b> = กระดานภาพ + <b>WIP Limit</b> | <b>XP</b> = ทีมเล็กมาก เปลี่ยนบ่อย เดดไลน์แน่น</td></tr>
+            <tr><td><b>Project / Program / Portfolio</b></td><td><b>Project</b> = ชั่วคราวมีเริ่ม-จบ<br><b>Program</b> = หลายโครงการที่<b>เกี่ยวข้องกัน</b><br><b>Portfolio</b> = รวมโครงการ+โปรแกรม (จะเกี่ยวหรือไม่เกี่ยวก็ได้)</td></tr>
+            <tr><td><b>โครงสร้างองค์กร</b></td><td>อำนาจ PM: <code>Functional</code> (แทบไม่มี) → <code>Weak Matrix</code> (ต่ำ) → <code>Balanced Matrix</code> (ต่ำ-ปานกลาง) → <code>Strong Matrix</code> (ปานกลาง-สูง) → <code>Projectized</code> (สูงสุด)<br>ใน Matrix คนไม่พอ → <b>เจรจากับ Functional Manager</b><br>ปิดงาน Functional → แจ้ง Functional Manager ปล่อยคน</td></tr>
+            <tr><td><b>PMO 3 ระดับ</b></td><td><code>Supportive</code> (คุมต่ำ/คำปรึกษา)<br><code>Controlling</code> (<b>คุมปานกลาง</b> — เทมเพลต, Framework, Governance)<br><code>Directive</code> (<b>คุมระดับสูง</b>)</td></tr>
+            <tr><td><b>บทบาทสำคัญ</b></td><td><b>Sponsor</b> = อนุมัติเงิน/Charter/เกณฑ์ความสำเร็จ (ไม่ทำงานธุรการ)<br><b>Steering Committee</b> = แก้ปัญหาที่ Escalate และนโยบาย<br><b>CCB</b> = อนุมัติ Change Request<br><b>Scrum Master</b> = แปลความต้องการ/สื่อสาร/ขจัดอุปสรรค<br><b>Product Owner</b> = จัดลำดับ Backlog</td></tr>
+            <tr><td><b>Methodologies</b></td><td><b>Waterfall</b> = เฟสเส้นตรง สเปกนิ่ง เน้นเฉพาะทาง<br><b>PRINCE2</b> = โครงสร้างเข้ม เอกสารทางการ<br><b>Scrum</b> = ทีมจัดการตัวเอง (ยังมีผู้นำคือ SM) รอบ 7–30 วัน<br><b>Kanban</b> = กระดานภาพ + <b>WIP Limit</b><br><b>XP</b> = ทีมเล็กมาก เปลี่ยนบ่อย เดดไลน์แน่น</td></tr>
             <tr><td><b>Tuckman 5 ขั้น</b></td><td><code>Forming</code> (รวมตัว) → <code>Storming</code> (ทะเลาะ/ตึงเครียด) → <code>Norming</code> (<b>เพิ่มผลผลิต+กล้าขอความช่วยเหลือกัน</b>) → <code>Performing</code> (ท็อปฟอร์ม) → <code>Adjourning</code> (ปิดงานแยกย้าย)</td></tr>
-            <tr><td><b>Conflict Resolution</b></td><td><code>Smoothing</code> = เน้นจุดเห็นตรงกัน (Common ground) | <code>Compromising</code> = ถอยคนละครึ่ง (Give &amp; take) | <code>Withdrawal/Avoiding</code> = เลื่อน/Losing situation | <code>Forcing</code> = สั่งฟันธง (Definite win) | <code>Collaborating</code> = Win-Win</td></tr>
+            <tr><td><b>Conflict Resolution</b></td><td><code>Smoothing</code> = เน้นจุดเห็นตรงกัน (Common ground)<br><code>Compromising</code> = ถอยคนละครึ่ง (Give &amp; take)<br><code>Withdrawal/Avoiding</code> = เลื่อน/Losing situation<br><code>Forcing</code> = สั่งฟันธง (Definite win)<br><code>Collaborating</code> = Win-Win</td></tr>
           </tbody>
         </table>
       </div>
@@ -2161,10 +2257,10 @@
           <tbody>
             <tr><td><b>5 เฟสหลัก</b></td><td><b>Discovery</b> (Business Case/ROI/Prequalified Vendors) → <b>Initiation</b> (Stakeholders, <b>Project Charter</b> ระดับ High-level เท่านั้น, Kick-off สร้าง Consensus) → <b>Planning</b> (Scope Statement, <b>WBS</b>, RACI, Schedule+Allocate resources, Baselines) → <b>Execution</b> (สร้างงาน, วัดผล, จัดการขัดแย้ง) → <b>Closing</b> (Validate+Sign-off → ปิดสัญญา → กระทบยอดงบ [ห้ามคนอนุมัติตรวจเอง] → Lessons Learned → Zero out resources + ลบ Access → Archive → ฉลอง)</td></tr>
             <tr><td><b>เอกสารจัดซื้อ</b></td><td><code>RFI</code> (ถามกว้างๆ — <b>มาก่อนเสมอ</b>) → <code>RFP</code> (ขอวิธีทำ+ราคา) / <code>RFQ</code> (สเปกชัด เทียบราคา) → <code>SOW</code> (ขอบเขตงาน+เรตราคา Billing rate) → <code>MSA</code> (สัญญาหลักรวม PO/TOR)</td></tr>
-            <tr><td><b>สัญญา 4 แบบ</b></td><td><b>Fixed Price</b> (เสี่ยงตกที่ผู้ขาย — ห่วง Scope) | <b>Cost Plus</b> (เสี่ยงสูงสุดตกที่<b>ผู้ซื้อ</b>) | <b>T&amp;M</b> (งานสั้นประเมินล่วงหน้าไม่ได้) | <b>Unit Price</b> (ราคาต่อหน่วยคงที่ ปริมาณแปรผัน)</td></tr>
-            <tr><td><b>SLA vs Warranty</b></td><td><b>SLA</b> = มาตรฐานบริการ + Resolution time + <b>บทลงโทษ/ลดค่าบริการ (Fee reduction)</b> | <b>Warranty</b> = รับประกันคุณภาพ ซ่อม/เปลี่ยนสินค้าฟรี</td></tr>
-            <tr><td><b>CapEx vs OpEx</b></td><td><b>CapEx</b> = ซื้อสินทรัพย์ถาวรครั้งเดียว (คอมพิวเตอร์, เซิร์ฟเวอร์, เก้าอี้) | <b>OpEx</b> = ค่าใช้จ่ายประจำ (ค่าเช่า, น้ำไฟ, ภาษี, บำรุงรักษา)</td></tr>
-            <tr><td><b>Dependencies</b></td><td><code>Mandatory</code> (Hard logic ข้ามไม่ได้) | <code>Discretionary</code> (Soft logic ตามประสบการณ์/SME) | <code>Lead</code> (ทำซ้อนเร็วขึ้น) | <code>Lag</code> (เว้นรอ) | <code>Buffer</code> (เผื่อเวลาท้ายงานเสี่ยง)</td></tr>
+            <tr><td><b>สัญญา 4 แบบ</b></td><td><b>Fixed Price</b> (เสี่ยงตกที่ผู้ขาย — ห่วง Scope)<br><b>Cost Plus</b> (เสี่ยงสูงสุดตกที่<b>ผู้ซื้อ</b>)<br><b>T&amp;M</b> (งานสั้นประเมินล่วงหน้าไม่ได้)<br><b>Unit Price</b> (ราคาต่อหน่วยคงที่ ปริมาณแปรผัน)</td></tr>
+            <tr><td><b>SLA vs Warranty</b></td><td><b>SLA</b> = มาตรฐานบริการ + Resolution time + <b>บทลงโทษ/ลดค่าบริการ (Fee reduction)</b><br><b>Warranty</b> = รับประกันคุณภาพ ซ่อม/เปลี่ยนสินค้าฟรี</td></tr>
+            <tr><td><b>CapEx vs OpEx</b></td><td><b>CapEx</b> = ซื้อสินทรัพย์ถาวรครั้งเดียว (คอมพิวเตอร์, เซิร์ฟเวอร์, เก้าอี้)<br><b>OpEx</b> = ค่าใช้จ่ายประจำ (ค่าเช่า, น้ำไฟ, ภาษี, บำรุงรักษา)</td></tr>
+            <tr><td><b>Dependencies</b></td><td><code>Mandatory</code> (Hard logic ข้ามไม่ได้)<br><code>Discretionary</code> (Soft logic ตามประสบการณ์/SME)<br><code>Lead</code> (ทำซ้อนเร็วขึ้น)<br><code>Lag</code> (เว้นรอ)<br><code>Buffer</code> (เผื่อเวลาท้ายงานเสี่ยง)</td></tr>
           </tbody>
         </table>
       </div>
@@ -2174,11 +2270,11 @@
         <table class="cs-table">
           <thead><tr><th>หัวข้อ</th><th>คีย์เวิร์ดจำแม่น</th></tr></thead>
           <tbody>
-            <tr><td><b>Defect / Issue / Risk</b></td><td>Bug → <code>Defect Log</code> | ปัญหาที่<b>เกิดขึ้นจริงแล้ว</b> → <code>Issue Log</code> | เหตุการณ์ที่<b>อาจจะเกิดในอนาคต</b> → <code>Risk Register</code></td></tr>
-            <tr><td><b>Risk Responses</b></td><td><b>ฝั่งลบ:</b> <code>Avoid</code> (ตัดทิ้ง), <code>Mitigate</code> (ลดโอกาส/ผลกระทบ), <code>Transfer</code> (ประกัน/Outsource), <code>Accept</code> (ไม่ทำอะไร<b>ก่อน</b>เกิด — แต่<b>หลัง</b>เกิดต้องแก้!)<br><b>ฝั่งบวก (Opportunity):</b> <code>Exploit</code> (คว้าเต็มที่), <code>Share</code> (ร่วมมือทีมอื่น) | <code>Contingency</code> (วางแผนล่วงหน้า เปิดเมื่อมี Trigger) vs <code>Workaround</code> (แก้เฉพาะหน้า)</td></tr>
-            <tr><td><b>กราฟคุณภาพ 7+ ตัว</b></td><td><b>Pareto</b> (80/20 จัดอันดับปัญหาใหญ่สุด) | <b>Fishbone/Ishikawa</b> (หา Root cause) | <b>Scatter</b> (ความสัมพันธ์ 2 ตัวแปร/Trend — ใช้วัดผลงานรายบุคคลไม่ได้) | <b>Histogram</b> (ความถี่เป็นช่วงๆ) | <b>Run Chart</b> (แนวโน้มตามเวลา) | <b>Control Chart</b> (คุมเกณฑ์ + <b>Rule of 7</b> = Out of control) | <b>Decision Tree</b> (คำนวณ <b>EMV</b>) | <b>RTM</b> (ตรวจย้อนกลับ Audit)</td></tr>
+            <tr><td><b>Defect / Issue / Risk</b></td><td>Bug → <code>Defect Log</code><br>ปัญหาที่<b>เกิดขึ้นจริงแล้ว</b> → <code>Issue Log</code><br>เหตุการณ์ที่<b>อาจจะเกิดในอนาคต</b> → <code>Risk Register</code></td></tr>
+            <tr><td><b>Risk Responses</b></td><td><b>ฝั่งลบ:</b> <code>Avoid</code> (ตัดทิ้ง), <code>Mitigate</code> (ลดโอกาส/ผลกระทบ), <code>Transfer</code> (ประกัน/Outsource), <code>Accept</code> (ไม่ทำอะไร<b>ก่อน</b>เกิด — แต่<b>หลัง</b>เกิดต้องแก้!)<br><b>ฝั่งบวก (Opportunity):</b> <code>Exploit</code> (คว้าเต็มที่), <code>Share</code> (ร่วมมือทีมอื่น)<br><code>Contingency</code> (วางแผนล่วงหน้า เปิดเมื่อมี Trigger) vs <code>Workaround</code> (แก้เฉพาะหน้า)</td></tr>
+            <tr><td><b>กราฟคุณภาพ 7+ ตัว</b></td><td><b>Pareto</b> (80/20 จัดอันดับปัญหาใหญ่สุด)<br><b>Fishbone/Ishikawa</b> (หา Root cause)<br><b>Scatter</b> (ความสัมพันธ์ 2 ตัวแปร/Trend — ใช้วัดผลงานรายบุคคลไม่ได้)<br><b>Histogram</b> (ความถี่เป็นช่วงๆ)<br><b>Run Chart</b> (แนวโน้มตามเวลา)<br><b>Control Chart</b> (คุมเกณฑ์ + <b>Rule of 7</b> = Out of control)<br><b>Decision Tree</b> (คำนวณ <b>EMV</b>)<br><b>RTM</b> (ตรวจย้อนกลับ Audit)</td></tr>
             <tr><td><b>Change Control</b></td><td>ห้ามทำเลย ห้ามปฏิเสธทันที → <b>1) Impact Assessment</b> → <b>2) Change Request / CCB</b> → <b>3) อัปเดตแผน</b> → <b>4) สื่อสาร Change Deployment</b> → <b>5) ติดตั้ง (Maintenance Window + Deployment &amp; Rollback Plan)</b> → <b>6) Validate Change</b></td></tr>
-            <tr><td><b>การสื่อสาร</b></td><td><b>Synchronous</b> (เรียลไทม์: โทร/วิดีโอ/แชท) vs <b>Asynchronous</b> (อีเมล) | ต่างวัฒนธรรม = <code>Face-to-face</code> | ดูโค้ดด้วยกัน = <code>Video + Screen-share</code> | คนเดินทางบ่อย/แนบเอกสารทางการ = <code>Email</code> | ศูนย์รวมความรู้ = <code>Wiki</code> | แก้พร้อมกันคุมเวอร์ชัน = <code>Multi-authoring / File sharing</code> | PM จดไม่ทัน = <code>Assign a scribe</code></td></tr>
+            <tr><td><b>การสื่อสาร</b></td><td><b>Synchronous</b> (เรียลไทม์: โทร/วิดีโอ/แชท) vs <b>Asynchronous</b> (อีเมล)<br>ต่างวัฒนธรรม = <code>Face-to-face</code><br>ดูโค้ดด้วยกัน = <code>Video + Screen-share</code><br>คนเดินทางบ่อย/แนบเอกสารทางการ = <code>Email</code><br>ศูนย์รวมความรู้ = <code>Wiki</code><br>แก้พร้อมกันคุมเวอร์ชัน = <code>Multi-authoring / File sharing</code><br>PM จดไม่ทัน = <code>Assign a scribe</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -2188,11 +2284,11 @@
         <table class="cs-table">
           <thead><tr><th>หัวข้อ</th><th>คีย์เวิร์ดจำแม่น</th></tr></thead>
           <tbody>
-            <tr><td><b>ระบบองค์กร</b></td><td><b>ERP</b> (รวม HR/บัญชี/คลัง/โลจิสติกส์) | <b>CRM</b> (ข้อมูลลูกค้า/Retention/ตลาด) | <b>CMS</b> (เทมเพลตเว็บ/คอนเทนต์) | <b>EDRMS</b> (เอกสาร/อนุมัติ/เวอร์ชัน/เก็บรักษา) | <b>Data Warehouse</b> (รวมข้อมูลหลายแหล่งทำรายงาน BI) | <b>API</b> (เชื่อมโค้ดระหว่างระบบ)</td></tr>
-            <tr><td><b>Cloud &amp; Arch</b></td><td><b>IaaS</b> (คุม OS เองได้มากสุด; ใช้งานแค่ 15–20% → <b>Resize</b> ลดขนาด) | <b>PaaS</b> (มี Dev tools ให้พัฒนาแอป) | <b>SaaS</b> (แอปพร้อมใช้ผ่านเว็บ) | ลับมาก → <b>On-premises</b> | <b>Three-tier</b> = Presentation + Application/Logic + Data</td></tr>
-            <tr><td><b>Env &amp; Testing</b></td><td><code>Dev</code> → <code>QA/Test</code> → <code>Staging</code> (จำลองเหมือนจริงตรวจก่อนขึ้น) → <code>Production</code> (ระบบจริง)<br><b>Smoke</b> (เช็กฟีเจอร์หลักเร็วๆ) | <b>Regression</b> (เช็กหลังอัปเดตว่าของเดิมไม่พัง) | <b>Stress</b> (อัดโหลดหนัก) | <b>UAT</b> (ผู้ใช้จริงทดสอบ)</td></tr>
-            <tr><td><b>Security &amp; Privacy</b></td><td><b>PII</b> (ชื่อ, วันเกิด, ที่อยู่, อีเมล, SSN — ไม่รวมเพศ/รหัสไปรษณีย์เดี่ยว) | <b>PHI</b> (ข้อมูลสุขภาพ/ประวัติรักษา) | <b>PCI-DSS</b> (บัตรเครดิต) | <b>Trade Secret</b> (ความลับการค้า)<br><b>Least Privilege</b> = <code>Need-to-know</code> | <b>Permission Auditing</b> = กัน <code>Privilege creep</code> | <b>MFA</b> = ดีสุดกันข้อมูลรั่ว | Security question = <code>Something you know</code> | แฟลชไดรฟ์/เครื่องพิมพ์ไม่เช็กสิทธิ์ = <code>Physical security</code></td></tr>
-            <tr><td><b>ESG</b></td><td><b>E</b>nvironmental (สิ่งแวดล้อม/ทิ้งคอมเก่า/ผังเมือง — รีไซเคิลหวังเงินคืนไม่ใช่ ESG) | <b>S</b>ocial (Diversity &amp; Inclusion) | <b>G</b>overnance (จริยธรรมข้อมูล/Company values/<b>Brand value</b>)</td></tr>
+            <tr><td><b>ระบบองค์กร</b></td><td><b>ERP</b> (รวม HR/บัญชี/คลัง/โลจิสติกส์)<br><b>CRM</b> (ข้อมูลลูกค้า/Retention/ตลาด)<br><b>CMS</b> (เทมเพลตเว็บ/คอนเทนต์)<br><b>EDRMS</b> (เอกสาร/อนุมัติ/เวอร์ชัน/เก็บรักษา)<br><b>Data Warehouse</b> (รวมข้อมูลหลายแหล่งทำรายงาน BI)<br><b>API</b> (เชื่อมโค้ดระหว่างระบบ)</td></tr>
+            <tr><td><b>Cloud &amp; Arch</b></td><td><b>IaaS</b> (คุม OS เองได้มากสุด; ใช้งานแค่ 15–20% → <b>Resize</b> ลดขนาด)<br><b>PaaS</b> (มี Dev tools ให้พัฒนาแอป)<br><b>SaaS</b> (แอปพร้อมใช้ผ่านเว็บ)<br>ลับมาก → <b>On-premises</b><br><b>Three-tier</b> = Presentation + Application/Logic + Data</td></tr>
+            <tr><td><b>Env &amp; Testing</b></td><td><code>Dev</code> → <code>QA/Test</code> → <code>Staging</code> (จำลองเหมือนจริงตรวจก่อนขึ้น) → <code>Production</code> (ระบบจริง)<br><b>Smoke</b> (เช็กฟีเจอร์หลักเร็วๆ)<br><b>Regression</b> (เช็กหลังอัปเดตว่าของเดิมไม่พัง)<br><b>Stress</b> (อัดโหลดหนัก)<br><b>UAT</b> (ผู้ใช้จริงทดสอบ)</td></tr>
+            <tr><td><b>Security &amp; Privacy</b></td><td><b>PII</b> (ชื่อ, วันเกิด, ที่อยู่, อีเมล, SSN — ไม่รวมเพศ/รหัสไปรษณีย์เดี่ยว)<br><b>PHI</b> (ข้อมูลสุขภาพ/ประวัติรักษา)<br><b>PCI-DSS</b> (บัตรเครดิต)<br><b>Trade Secret</b> (ความลับการค้า)<br><b>Least Privilege</b> = <code>Need-to-know</code><br><b>Permission Auditing</b> = กัน <code>Privilege creep</code><br><b>MFA</b> = ดีสุดกันข้อมูลรั่ว<br>Security question = <code>Something you know</code><br>แฟลชไดรฟ์/เครื่องพิมพ์ไม่เช็กสิทธิ์ = <code>Physical security</code></td></tr>
+            <tr><td><b>ESG</b></td><td><b>E</b>nvironmental (สิ่งแวดล้อม/ทิ้งคอมเก่า/ผังเมือง — รีไซเคิลหวังเงินคืนไม่ใช่ ESG)<br><b>S</b>ocial (Diversity &amp; Inclusion)<br><b>G</b>overnance (จริยธรรมข้อมูล/Company values/<b>Brand value</b>)</td></tr>
           </tbody>
         </table>
       </div>
@@ -19903,13 +19999,13 @@ function renderDashboard() {
         </div>
       </div>
     </div>
-    <div class="stat-card tone-rose">
+    <div class="stat-card tone-rose is-clickable" onclick="openErrorReview()" role="button" tabindex="0">
       <div class="stat-head">
         <div class="stat-label">รอซ่อมใน Error Log</div>
         <span class="stat-ico">🎯</span>
       </div>
       <div class="stat-val" style="color:${errCount>0?'var(--danger)':'var(--success)'}">${errCount}</div>
-      <div class="stat-sub">⭐ ปักหมุด ${Object.keys(state.bookmarks).length} ข้อ</div>
+      <div class="stat-sub">${errCount>0 ? 'แตะเพื่อซ่อมข้อผิด →' : 'เยี่ยม! ไม่มีข้อผิดค้าง'}</div>
     </div>
     <div class="stat-card tone-amber">
       <div class="stat-head">
@@ -19978,6 +20074,11 @@ function renderDashboard() {
       if (ring) ring.style.strokeDashoffset = ring.dataset.targetOffset;
     });
   });
+}
+
+function openErrorReview() {
+  setReviewMode('wrong');
+  switchTab('review');
 }
 
 function openDomainModal(d) {
@@ -20312,7 +20413,10 @@ function toggleBookmark(uid, btnEl) {
   if (btnEl) btnEl.classList.add('btn-pop');
   if (document.getElementById('tab-practice').classList.contains('active')) renderPracticeQuestion('none');
   if (document.getElementById('tab-review').classList.contains('active')) renderReview('none');
-  if (document.getElementById('tab-flashcards').classList.contains('active')) renderFlashcard('none');
+  if (document.getElementById('tab-flashcards').classList.contains('active')) {
+    if (fcOnlyBookmarked) rebuildFlashcards(false);
+    else renderFlashcard('none');
+  }
 }
 
 // Keyboard shortcuts
@@ -20732,15 +20836,24 @@ let fcList = [];
 let fcIdx = 0;
 let fcFlipped = false;
 let fcLang = 'EN';
+let fcOnlyBookmarked = false;
 
 function toggleFcLang() {
   fcLang = fcLang === 'TH' ? 'EN' : 'TH';
   renderFlashcard('lang');
 }
 
+function toggleFcBookmarkFilter() {
+  fcOnlyBookmarked = !fcOnlyBookmarked;
+  const btn = document.getElementById('fcBookFilterBtn');
+  if (btn) btn.classList.toggle('book-active', fcOnlyBookmarked);
+  rebuildFlashcards(false);
+  showToast(fcOnlyBookmarked ? '⭐ แสดงเฉพาะการ์ดที่ปักหมุดไว้' : '🃏 แสดงการ์ดทั้งหมดในหมวด');
+}
+
 function rebuildFlashcards(shuffle) {
   const dom = document.getElementById('fcDomain').value;
-  fcList = QUESTIONS.filter(q => dom === 'ALL' || q.domain === dom);
+  fcList = QUESTIONS.filter(q => (dom === 'ALL' || q.domain === dom) && (!fcOnlyBookmarked || !!state.bookmarks[q.uid]));
   if (shuffle) {
     shuffleArray(fcList);
     showToast(`🔀 สลับการ์ด ${fcList.length} ใบแล้ว`);
@@ -20753,20 +20866,35 @@ document.getElementById('fcDomain').addEventListener('change', () => rebuildFlas
 document.getElementById('fcShuffleBtn').addEventListener('click', () => rebuildFlashcards(true));
 
 function renderFlashcard(animDir = 'none') {
-  if (fcList.length === 0) rebuildFlashcards(false);
-  const q = fcList[fcIdx];
-  document.getElementById('fcCounter').textContent = `การ์ดที่ ${fcIdx+1} / ${fcList.length}`;
   const box = document.getElementById('flashcardContainer');
+  const cnt = document.getElementById('fcCounter');
+  if (fcList.length === 0) {
+    if (fcOnlyBookmarked) {
+      if (cnt) cnt.textContent = '0/0';
+      box.innerHTML = `<div class="card panel-stagger" style="text-align:center; padding:38px 20px; color:var(--muted);">
+        <div style="font-size:1.5rem; margin-bottom:6px;">☆</div>
+        <div style="margin-bottom:14px;">ยังไม่มีการ์ดที่ปักหมุดไว้ในหมวดนี้ครับ</div>
+        <button class="btn btn-sm" type="button" onclick="toggleFcBookmarkFilter()">🃏 ดูการ์ดทั้งหมด</button>
+      </div>`;
+      return;
+    }
+    const dom = document.getElementById('fcDomain').value;
+    fcList = QUESTIONS.filter(q => dom === 'ALL' || q.domain === dom);
+    if (fcList.length === 0) return;
+  }
+  const q = fcList[fcIdx];
+  if (cnt) cnt.textContent = `${fcIdx + 1}/${fcList.length}`;
   const animCls = animDir === 'next' ? 'q-card-next' : animDir === 'prev' ? 'q-card-prev' : '';
   const swapCls = animDir === 'lang' ? 'q-text-swap' : '';
   const isBook = !!state.bookmarks[q.uid];
   const domShortNum = q.domain.replace('D', 'หมวด ');
+  const pct = Math.round(((fcIdx + 1) / fcList.length) * 100);
 
   const frontHtml = `
     <div class="q-meta">
       <div class="q-meta-pills">
         <span class="pill ${DOMAIN_META[q.domain].cls}"><span class="pill-full">${DOMAIN_META[q.domain].short}</span><span class="pill-short">${domShortNum}</span></span>
-        <span class="pill"><span class="pill-full">ด้านหน้า · คลิกหรือ Space พลิก 3D</span><span class="pill-short">แตะพลิก 3D</span></span>
+        <span class="pill"><span class="pill-full">ด้านหน้า · แตะการ์ดเพื่อพลิก 3D</span><span class="pill-short">แตะพลิก 3D</span></span>
       </div>
       <div class="q-meta-actions">
         <button class="q-ico-btn ${fcLang === 'TH' ? 'lang-active' : ''}" type="button" onclick="event.stopPropagation(); toggleFcLang()" title="${fcLang === 'TH' ? 'แสดงภาษาอังกฤษ' : 'แปลเป็นภาษาไทย'}" aria-label="สลับภาษาการ์ด">🌐</button>
@@ -20805,11 +20933,13 @@ function renderFlashcard(animDir = 'none') {
         <div class="fc-face fc-back">${backHtml}</div>
       </div>
     </div>
-    <div class="fc-actions">
-      <button class="btn btn-outline" onclick="navFc(-1)" ${fcIdx===0?'disabled':''}>←</button>
-      <button class="btn" onclick="flipFlashcard()">🔄 พลิกการ์ด</button>
-      <button class="btn btn-outline" onclick="markFcNeedReview('${q.uid}')" title="ปักหมุดทวนซ้ำ">⭐</button>
-      <button class="btn btn-outline" onclick="navFc(1)" ${fcIdx===fcList.length-1?'disabled':''}>→</button>
+    <div class="fc-nav-bar">
+      <button class="fc-nav-btn fc-nav-prev" type="button" onclick="navFc(-1)" ${fcIdx===0?'disabled':''}><span class="fc-nav-arrow">←</span><span>การ์ดก่อนหน้า</span></button>
+      <div class="fc-nav-prog">
+        <div class="fc-nav-track"><div class="fc-nav-fill" style="width:${pct}%"></div></div>
+        <span class="fc-nav-txt">${fcIdx + 1} / ${fcList.length}</span>
+      </div>
+      <button class="fc-nav-btn fc-nav-next" type="button" onclick="navFc(1)" ${fcIdx===fcList.length-1?'disabled':''}><span>การ์ดถัดไป</span><span class="fc-nav-arrow">→</span></button>
     </div>
   `;
 }
