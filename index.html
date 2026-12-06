@@ -259,17 +259,22 @@
     right: 0;
     bottom: 0;
     z-index: 80;
-    background: var(--surface-glass);
+    background: #eef2fa;
+    background: color-mix(in srgb, var(--sec-accent) 11%, #eef2f9 89%);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-    border-top: 1px solid var(--border);
+    border-top: 1.5px solid color-mix(in srgb, var(--sec-accent) 22%, rgba(15, 23, 42, 0.08));
     padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 2px;
-    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+    gap: 3px;
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+    transition: background 0.35s ease, border-color 0.35s ease;
   }
   [data-theme="dark"] #mobileBottomNav {
-    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.42);
+    background: #131c2e;
+    background: color-mix(in srgb, var(--sec-accent) 12%, #131c2e 88%);
+    border-top: 1.5px solid color-mix(in srgb, var(--sec-accent) 28%, rgba(255, 255, 255, 0.10));
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.44);
   }
   .mob-tab {
     position: relative;
@@ -289,7 +294,7 @@
     font-weight: 600;
     line-height: 1.1;
     cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease, transform 0.16s var(--ease-spring);
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s var(--ease-spring);
   }
   .mob-tab-ico {
     font-size: 1.15rem;
@@ -298,8 +303,13 @@
   }
   .mob-tab.active {
     color: var(--sec-accent);
-    background: var(--sec-soft);
+    background: #ffffff;
+    box-shadow: 0 2px 10px var(--sec-glow);
     font-weight: 700;
+  }
+  [data-theme="dark"] .mob-tab.active {
+    background: var(--sec-soft);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
   }
   .mob-tab.active .mob-tab-ico { transform: translateY(-1px) scale(1.12); }
   .mob-tab:active { transform: scale(0.92); }
@@ -333,23 +343,24 @@
     transition: border-color 0.3s ease, background-color 0.3s ease;
   }
   .header-inner {
-    max-width: 1160px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 10px 20px;
+    padding: 8px 18px;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 14px;
+    gap: 12px;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     font-weight: 800;
-    font-size: clamp(0.9rem, 2vw, 1.02rem);
+    font-size: clamp(0.86rem, 1.15vw, 0.96rem);
     letter-spacing: -0.01em;
     min-width: 0;
+    flex-shrink: 1;
   }
   .brand-text {
     white-space: nowrap;
@@ -359,9 +370,9 @@
   .brand-badge {
     background: var(--sec-grad);
     color: #fff;
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: 999px;
-    font-size: 0.74rem;
+    font-size: 0.71rem;
     font-weight: 700;
     letter-spacing: 0.3px;
     box-shadow: 0 4px 14px var(--sec-glow);
@@ -375,12 +386,13 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     background: var(--surface-2);
-    padding: 5px;
+    padding: 4px;
     border-radius: 999px;
     border: 1px solid var(--border);
     max-width: 100%;
+    flex-shrink: 0;
   }
   #navSlider {
     position: absolute;
@@ -404,17 +416,17 @@
     border: none;
     background: transparent;
     color: var(--muted);
-    padding: 7px 13px;
-    min-height: 36px;
+    padding: 6px 9px;
+    min-height: 32px;
     border-radius: 999px;
-    font-size: 0.84rem;
+    font-size: 0.79rem;
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
     transition: color 0.2s ease, transform 0.16s var(--ease-spring);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -454,16 +466,16 @@
   .icon-btn {
     position: relative;
     z-index: 1;
-    width: 36px;
-    height: 36px;
-    min-height: 36px;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
     padding: 0;
     border-radius: 50%;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     line-height: 1;
     display: inline-flex;
     align-items: center;
@@ -539,6 +551,10 @@
   @keyframes urgentPulse {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.72; transform: scale(1.04); }
+  }
+  @keyframes langSwap {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .card {
@@ -702,15 +718,6 @@
     stroke-width: 7;
     stroke-linecap: round;
     transition: stroke-dashoffset 0.85s var(--ease-spring);
-  }
-  .ring-center {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    font-weight: 800;
   }
 
   .progress-wrap {
@@ -1048,11 +1055,65 @@
   .q-card-prev { animation: qSlidePrev 0.3s var(--ease-spring) both; }
   .q-meta {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+  }
+  .q-meta-pills {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .q-meta-pills::-webkit-scrollbar { display: none; }
+  .q-meta-pills .pill { white-space: nowrap; flex-shrink: 0; }
+  .pill-short { display: none; }
+  .q-meta-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .q-ico-btn {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.92rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .q-ico-btn:hover {
+    border-color: var(--sec-accent);
+    background: var(--sec-soft);
+    transform: translateY(-1px) scale(1.06);
+  }
+  .q-ico-btn:active { transform: scale(0.92); }
+  .q-ico-btn.lang-active {
+    border-color: var(--sec-accent);
+    background: var(--sec-soft);
+    box-shadow: 0 2px 10px var(--sec-soft);
+  }
+  .q-ico-btn.book-active {
+    border-color: var(--warn);
+    background: var(--warn-soft);
+    box-shadow: 0 2px 10px var(--warn-soft);
   }
   .q-en {
     font-size: clamp(1rem, 1.5vw, 1.12rem);
@@ -1062,6 +1123,13 @@
     line-height: 1.6;
     overflow-wrap: anywhere;
   }
+  .q-en.is-th {
+    background: var(--sec-soft);
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--sec-accent);
+  }
+  .q-text-swap { animation: langSwap 0.24s var(--ease-spring) both; }
   .q-th {
     font-size: clamp(0.9rem, 1.2vw, 0.96rem);
     color: var(--muted);
@@ -1720,7 +1788,6 @@
     .ring-stat-row { gap: 7px; }
     .ring-wrap { width: 40px; height: 40px; }
     .ring-wrap svg { width: 40px; height: 40px; }
-    .ring-center { font-size: 0.64rem; }
 
     /* Collapsible Practice Filters on Mobile/Tablet */
     .practice-mobile-bar {
@@ -1777,7 +1844,8 @@
     .filters .search-input, .filters .btn { grid-column: 1 / -1; width: 100%; }
 
     .cs-toolbar { flex-direction: column; align-items: stretch; gap: 8px; }
-    .cs-toolbar .search-input, .cs-toolbar .btn { width: 100%; }
+    .cs-toolbar .search-input { flex: none; width: 100%; height: 40px; }
+    .cs-toolbar .btn { width: 100%; }
 
     .review-toolbar { flex-direction: column; align-items: stretch; }
     .review-toolbar .action-group { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
@@ -1838,6 +1906,10 @@
       font-weight: 700;
       border-bottom: 1px solid var(--border);
     }
+
+    .pill-full { display: none; }
+    .pill-short { display: inline; }
+    .q-meta-pills .pill { padding: 3px 8px; font-size: 0.7rem; }
 
     .shortcut-bar { display: none; }
   }
@@ -1924,7 +1996,6 @@
       <div class="practice-mobile-bar">
         <button class="btn btn-outline btn-sm" id="pFilterToggleBtn" type="button">🔍 ตัวกรอง <span id="pFilterBadge"></span> ▾</button>
         <span id="pCounterMobile" class="p-counter-pill">พบ 0 ข้อ</span>
-        <button class="btn btn-outline btn-sm" id="pQuickLangBtn" type="button" title="สลับภาษา">EN+TH</button>
         <button class="btn btn-outline btn-sm" id="pQuickShuffleBtn" type="button" title="สลับลำดับข้อ">🔀</button>
       </div>
       <div class="practice-filters-wrap">
@@ -1950,9 +2021,9 @@
               <option value="4">ชุดไฟล์ 4 (Q001–Q120)</option>
             </select>
             <select id="pLang">
-              <option value="BOTH">ภาษา: EN + TH (คู่กัน)</option>
-              <option value="EN">ภาษา: EN ล้วน (ฝึกเหมือนสอบจริง)</option>
+              <option value="EN" selected>ภาษา: EN (กด 🌐 แปลไทยได้)</option>
               <option value="TH">ภาษา: TH ล้วน</option>
+              <option value="BOTH">ภาษา: EN + TH (คู่กัน)</option>
             </select>
             <input type="text" id="pSearch" class="search-input" placeholder="🔍 ค้นหาคำสำคัญ เช่น Pareto, SLA, CPI..." />
             <button class="btn btn-outline btn-sm" id="pShuffleBtn">🔀 สลับข้อ</button>
@@ -1993,8 +2064,9 @@
           <option value="D4">เจาะเฉพาะ หมวด 4</option>
         </select>
         <select id="mockLang">
-          <option value="BOTH">แสดง EN + TH</option>
-          <option value="EN">EN ล้วน (จำลองห้องสอบจริง)</option>
+          <option value="EN" selected>ภาษา: EN (กด 🌐 แปลไทยได้)</option>
+          <option value="TH">ภาษา: TH ล้วน</option>
+          <option value="BOTH">แสดง EN + TH คู่กัน</option>
         </select>
         <button class="btn" id="startMockBtn">🚀 เริ่มจับเวลาสอบ</button>
       </div>
@@ -19828,7 +19900,6 @@ function renderDashboard() {
             <circle class="ring-bg" cx="24" cy="24" r="${r}" />
             <circle class="ring-fg" cx="24" cy="24" r="${r}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${circ.toFixed(1)}" data-target-offset="${offset.toFixed(1)}" />
           </svg>
-          <div class="ring-center">${acc}%</div>
         </div>
       </div>
     </div>
@@ -20067,14 +20138,12 @@ if (pFilterToggleBtn) {
 }
 const pQuickShuffleBtn = document.getElementById('pQuickShuffleBtn');
 if (pQuickShuffleBtn) pQuickShuffleBtn.addEventListener('click', () => rebuildPracticeList(true));
-const pQuickLangBtn = document.getElementById('pQuickLangBtn');
-if (pQuickLangBtn) {
-  pQuickLangBtn.addEventListener('click', () => {
-    const sel = document.getElementById('pLang');
-    const order = ['BOTH', 'EN', 'TH'];
-    sel.value = order[(order.indexOf(sel.value) + 1) % order.length];
-    renderPracticeQuestion('none');
-  });
+
+function togglePracticeLang() {
+  const sel = document.getElementById('pLang');
+  if (!sel) return;
+  sel.value = sel.value === 'TH' ? 'EN' : 'TH';
+  renderPracticeQuestion('lang');
 }
 
 function syncPracticeMetaUI(counterText) {
@@ -20083,11 +20152,6 @@ function syncPracticeMetaUI(counterText) {
   if (cnt) cnt.textContent = counterText;
   if (cntMob) cntMob.textContent = pList.length ? `${pIdx + 1}/${pList.length}` : '0 ข้อ';
 
-  const langBtn = document.getElementById('pQuickLangBtn');
-  if (langBtn) {
-    const l = document.getElementById('pLang').value;
-    langBtn.textContent = l === 'BOTH' ? 'EN+TH' : l;
-  }
   const fBadge = document.getElementById('pFilterBadge');
   if (fBadge) {
     let activeCount = 0;
@@ -20113,7 +20177,7 @@ function renderPracticeQuestion(animDir = 'none') {
   const q = pList[pIdx];
   const lang = document.getElementById('pLang').value;
   const isBook = !!state.bookmarks[q.uid];
-  const enterOpts = animDir !== 'none';
+  const enterOpts = animDir === 'next' || animDir === 'prev';
   syncPracticeMetaUI(`ข้อที่ ${pIdx + 1} / ${pList.length} (รหัส: ${q.uid})`);
 
   let optsHtml = '';
@@ -20149,21 +20213,31 @@ function renderPracticeQuestion(animDir = 'none') {
   }
 
   const animCls = animDir === 'next' ? 'q-card-next' : animDir === 'prev' ? 'q-card-prev' : '';
+  const swapCls = animDir === 'lang' ? 'q-text-swap' : '';
+  const domShortNum = q.domain.replace('D', 'หมวด ');
+  const qTextHtml = lang === 'BOTH'
+    ? `<div class="q-en">${escapeHtml(q.questionEN)}</div><div class="q-th">${escapeHtml(q.questionTH)}</div>`
+    : lang === 'TH'
+      ? `<div class="q-en is-th ${swapCls}">${escapeHtml(q.questionTH)}</div>`
+      : `<div class="q-en ${swapCls}">${escapeHtml(q.questionEN)}</div>`;
+
   box.innerHTML = `
     <div class="card card-accent ${animCls}">
       <div class="q-meta">
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <span class="pill ${DOMAIN_META[q.domain].cls}">${DOMAIN_META[q.domain].short}</span>
-          ${q.type === 'multi' ? `<span class="pill multi">⚠️ เลือกหลายคำตอบ (${q.answers.length} ข้อ)</span>` : '<span class="pill">เลือก 1 คำตอบ</span>'}
-          <span class="pill">ชุด ${q.sourceFile} · ${q.origId}</span>
+        <div class="q-meta-pills">
+          <span class="pill ${DOMAIN_META[q.domain].cls}"><span class="pill-full">${DOMAIN_META[q.domain].short}</span><span class="pill-short">${domShortNum}</span></span>
+          ${q.type === 'multi'
+            ? `<span class="pill multi"><span class="pill-full">⚠️ เลือกหลายคำตอบ (${q.answers.length} ข้อ)</span><span class="pill-short">เลือก ${q.answers.length} ข้อ</span></span>`
+            : `<span class="pill"><span class="pill-full">เลือก 1 คำตอบ</span><span class="pill-short">1 คำตอบ</span></span>`}
+          <span class="pill">ชุด ${q.sourceFile}·${q.origId}</span>
         </div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-outline btn-sm" onclick="toggleBookmark('${q.uid}', this)">${isBook ? '⭐ ปักหมุดแล้ว' : '☆ ปักหมุด'}</button>
+        <div class="q-meta-actions">
+          <button class="q-ico-btn ${lang === 'TH' ? 'lang-active' : ''}" type="button" onclick="togglePracticeLang()" title="${lang === 'TH' ? 'แสดงภาษาอังกฤษ' : 'แปลเป็นภาษาไทย'}" aria-label="สลับภาษาโจทย์">🌐</button>
+          <button class="q-ico-btn ${isBook ? 'book-active' : ''}" type="button" onclick="toggleBookmark('${q.uid}', this)" title="${isBook ? 'นำหมุดออก' : 'ปักหมุดข้อนี้'}" aria-label="ปักหมุด">${isBook ? '⭐' : '☆'}</button>
         </div>
       </div>
 
-      ${lang !== 'TH' ? `<div class="q-en">${escapeHtml(q.questionEN)}</div>` : ''}
-      ${lang !== 'EN' ? `<div class="q-th">${escapeHtml(q.questionTH)}</div>` : ''}
+      ${qTextHtml}
 
       <div class="options-list">${optsHtml}</div>
       ${expHtml}
@@ -20238,6 +20312,7 @@ function toggleBookmark(uid, btnEl) {
   if (btnEl) btnEl.classList.add('btn-pop');
   if (document.getElementById('tab-practice').classList.contains('active')) renderPracticeQuestion('none');
   if (document.getElementById('tab-review').classList.contains('active')) renderReview('none');
+  if (document.getElementById('tab-flashcards').classList.contains('active')) renderFlashcard('none');
 }
 
 // Keyboard shortcuts
@@ -20262,9 +20337,7 @@ document.addEventListener('keydown', (e) => {
     } else if (e.key === 'ArrowLeft') {
       navPractice(-1);
     } else if (k === 'T') {
-      const sel = document.getElementById('pLang');
-      sel.value = sel.value === 'EN' ? 'BOTH' : 'EN';
-      renderPracticeQuestion('none');
+      togglePracticeLang();
     } else if (k === 'B') {
       toggleBookmark(q.uid);
     }
@@ -20287,12 +20360,16 @@ let mockFlags = {};
 let mockIdx = 0;
 let mockTimer = null;
 let mockSecLeft = 0;
-let mockLangMode = 'BOTH';
+let mockLangMode = 'EN';
 let mockMapOpen = false;
 
 function toggleMockMap(card) {
   mockMapOpen = !mockMapOpen;
   if (card) card.classList.toggle('is-open', mockMapOpen);
+}
+function toggleMockLang() {
+  mockLangMode = mockLangMode === 'TH' ? 'EN' : 'TH';
+  renderMockQuestion('lang');
 }
 
 document.getElementById('startMockBtn').addEventListener('click', startMock);
@@ -20340,8 +20417,15 @@ function renderMockQuestion(animDir = 'none') {
   const q = mockQs[mockIdx];
   const sel = mockAns[mockIdx] || new Set();
   const answeredCount = Object.keys(mockAns).filter(k => mockAns[k].size > 0).length;
-  const enterOpts = animDir !== 'none';
+  const enterOpts = animDir === 'next' || animDir === 'prev';
   const animCls = animDir === 'next' ? 'q-card-next' : animDir === 'prev' ? 'q-card-prev' : '';
+  const swapCls = animDir === 'lang' ? 'q-text-swap' : '';
+  const domShortNum = q.domain.replace('D', 'หมวด ');
+  const qTextHtml = mockLangMode === 'BOTH'
+    ? `<div class="q-en">${escapeHtml(q.questionEN)}</div><div class="q-th">${escapeHtml(q.questionTH)}</div>`
+    : mockLangMode === 'TH'
+      ? `<div class="q-en is-th ${swapCls}">${escapeHtml(q.questionTH)}</div>`
+      : `<div class="q-en ${swapCls}">${escapeHtml(q.questionEN)}</div>`;
 
   let optsHtml = q.options.map((o, idx) => `
     <button class="opt-item ${enterOpts ? 'opt-enter' : ''} ${sel.has(o.key) ? 'selected' : ''}" style="--i:${idx}" onclick="toggleMockOpt('${o.key}')">
@@ -20370,13 +20454,15 @@ function renderMockQuestion(animDir = 'none') {
 
     <div class="card ${animCls}">
       <div class="q-meta">
-        <div>
-          <span class="pill ${DOMAIN_META[q.domain].cls}">ข้อ ${mockIdx+1} / ${mockQs.length} · ${DOMAIN_META[q.domain].short}</span>
-          ${q.type === 'multi' ? `<span class="pill multi">⚠️ เลือก ${q.answers.length} คำตอบ</span>` : ''}
+        <div class="q-meta-pills">
+          <span class="pill ${DOMAIN_META[q.domain].cls}"><span class="pill-full">ข้อ ${mockIdx+1}/${mockQs.length} · ${DOMAIN_META[q.domain].short}</span><span class="pill-short">ข้อ ${mockIdx+1}/${mockQs.length} · ${domShortNum}</span></span>
+          ${q.type === 'multi' ? `<span class="pill multi"><span class="pill-full">⚠️ เลือก ${q.answers.length} คำตอบ</span><span class="pill-short">เลือก ${q.answers.length} ข้อ</span></span>` : ''}
+        </div>
+        <div class="q-meta-actions">
+          <button class="q-ico-btn ${mockLangMode === 'TH' ? 'lang-active' : ''}" type="button" onclick="toggleMockLang()" title="${mockLangMode === 'TH' ? 'แสดงภาษาอังกฤษ' : 'แปลเป็นภาษาไทย'}" aria-label="สลับภาษาโจทย์">🌐</button>
         </div>
       </div>
-      <div class="q-en">${escapeHtml(q.questionEN)}</div>
-      ${mockLangMode === 'BOTH' ? `<div class="q-th">${escapeHtml(q.questionTH)}</div>` : ''}
+      ${qTextHtml}
       <div class="options-list">${optsHtml}</div>
       <div class="action-bar">
         <button class="btn btn-outline" onclick="jumpMock(${mockIdx-1})" ${mockIdx===0?'disabled':''}>← ก่อนหน้า</button>
@@ -20645,6 +20731,12 @@ function clearWrong(uid) {
 let fcList = [];
 let fcIdx = 0;
 let fcFlipped = false;
+let fcLang = 'EN';
+
+function toggleFcLang() {
+  fcLang = fcLang === 'TH' ? 'EN' : 'TH';
+  renderFlashcard('lang');
+}
 
 function rebuildFlashcards(shuffle) {
   const dom = document.getElementById('fcDomain').value;
@@ -20666,14 +20758,24 @@ function renderFlashcard(animDir = 'none') {
   document.getElementById('fcCounter').textContent = `การ์ดที่ ${fcIdx+1} / ${fcList.length}`;
   const box = document.getElementById('flashcardContainer');
   const animCls = animDir === 'next' ? 'q-card-next' : animDir === 'prev' ? 'q-card-prev' : '';
+  const swapCls = animDir === 'lang' ? 'q-text-swap' : '';
+  const isBook = !!state.bookmarks[q.uid];
+  const domShortNum = q.domain.replace('D', 'หมวด ');
 
   const frontHtml = `
     <div class="q-meta">
-      <span class="pill ${DOMAIN_META[q.domain].cls}">${DOMAIN_META[q.domain].short}</span>
-      <span class="pill">ด้านหน้า · คลิกหรือกด Space เพื่อพลิก 3D</span>
+      <div class="q-meta-pills">
+        <span class="pill ${DOMAIN_META[q.domain].cls}"><span class="pill-full">${DOMAIN_META[q.domain].short}</span><span class="pill-short">${domShortNum}</span></span>
+        <span class="pill"><span class="pill-full">ด้านหน้า · คลิกหรือ Space พลิก 3D</span><span class="pill-short">แตะพลิก 3D</span></span>
+      </div>
+      <div class="q-meta-actions">
+        <button class="q-ico-btn ${fcLang === 'TH' ? 'lang-active' : ''}" type="button" onclick="event.stopPropagation(); toggleFcLang()" title="${fcLang === 'TH' ? 'แสดงภาษาอังกฤษ' : 'แปลเป็นภาษาไทย'}" aria-label="สลับภาษาการ์ด">🌐</button>
+        <button class="q-ico-btn ${isBook ? 'book-active' : ''}" type="button" onclick="event.stopPropagation(); toggleBookmark('${q.uid}', this)" title="${isBook ? 'นำหมุดออก' : 'ปักหมุดการ์ดนี้'}" aria-label="ปักหมุด">${isBook ? '⭐' : '☆'}</button>
+      </div>
     </div>
-    <div class="q-en">${escapeHtml(q.questionEN)}</div>
-    <div class="q-th" style="margin-bottom:12px;">${escapeHtml(q.questionTH)}</div>
+    ${fcLang === 'TH'
+      ? `<div class="q-en is-th ${swapCls}">${escapeHtml(q.questionTH)}</div>`
+      : `<div class="q-en ${swapCls}">${escapeHtml(q.questionEN)}</div>`}
     ${q.type !== 'matching'
       ? `<div style="font-size:0.9rem; color:var(--muted); display:grid; gap:4px;">${q.options.map(o => `<div><b>${o.key})</b> ${escapeHtml(o.text)}</div>`).join('')}</div>`
       : `<div class="pill multi" style="align-self:flex-start;">📌 การ์ดจับคู่คอนเซ็ปต์ (Matching)</div>`
