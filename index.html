@@ -376,27 +376,33 @@
   .badge-count.badge-pop { animation: popTap 0.35s var(--ease-spring); }
 
   .icon-btn {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border-radius: 50%;
     border: 1px solid var(--border);
-    background: var(--surface-2);
+    background: var(--surface);
     color: var(--text);
-    padding: 7px 14px;
-    min-height: 38px;
-    border-radius: 999px;
     cursor: pointer;
-    font-size: 0.83rem;
-    font-weight: 600;
-    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    transition: all 0.22s var(--ease-spring);
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease;
   }
   .icon-btn:hover {
     border-color: var(--sec-accent);
     color: var(--sec-accent);
-    transform: translateY(-1px);
+    transform: translateY(-1px) scale(1.06);
+    box-shadow: 0 4px 12px var(--sec-soft);
   }
-  .icon-btn:active { transform: scale(0.96); }
+  .icon-btn:hover .theme-ico { transform: rotate(-16deg) scale(1.1); }
+  .icon-btn:active { transform: scale(0.92); }
   .theme-ico { display: inline-block; transition: transform 0.4s var(--ease-spring); }
   .theme-ico.spin { transform: rotate(360deg) scale(1.15); }
 
@@ -492,14 +498,19 @@
     gap: 18px;
   }
 
-  /* Stat Cards with distinct per-card colors */
+  /* Stat Cards with distinct per-card colors (centered) */
   .stat-card {
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 22px;
-    padding: 20px 22px;
+    padding: 20px 20px;
     box-shadow: var(--shadow);
     animation: fadeUp 0.38s var(--ease-spring) both;
     transition: transform 0.24s var(--ease-spring), box-shadow 0.24s ease, border-color 0.24s ease;
@@ -517,10 +528,12 @@
     background: var(--tone-grad);
   }
   .stat-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
-    border-color: color-mix(in srgb, var(--tone-color) 35%, transparent);
+    border-color: color-mix(in srgb, var(--tone-color) 38%, transparent);
   }
+  .stat-card:hover .stat-ico { transform: scale(1.12) rotate(-6deg); }
+  .stat-card:active { transform: translateY(-1px) scale(0.985); }
   .stat-card:nth-child(1) { animation-delay: 0.02s; }
   .stat-card:nth-child(2) { animation-delay: 0.07s; }
   .stat-card:nth-child(3) { animation-delay: 0.12s; }
@@ -550,30 +563,35 @@
   .stat-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 8px;
+    width: 100%;
   }
   .stat-ico {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     background: var(--tone-soft);
     flex-shrink: 0;
+    transition: transform 0.24s var(--ease-spring);
   }
   .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
   .stat-val { font-size: clamp(1.38rem, 2.5vw, 1.75rem); font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
   .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+  .stat-card .progress-wrap { width: 100%; }
 
   /* SVG Ring Gauge */
   .ring-stat-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    text-align: center;
   }
   .ring-wrap {
     position: relative;
@@ -622,8 +640,17 @@
 
   /* Domain breakdown items */
   .domain-item {
-    margin-bottom: 15px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
     animation: fadeUp 0.34s var(--ease-spring) both;
+    transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .domain-item:hover {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+    transform: translateY(-1.5px);
   }
   .domain-item-head {
     display: flex;
@@ -888,40 +915,133 @@
     margin-top: 6px;
   }
 
-  /* 10-Day Plan Checklist with domain-colored left accent */
+  /* 10-Day Plan Accordion Cards (checkbox-free, color change + expand on click) */
   .plan-row {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 15px;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--sec-accent);
+    --plan-color: var(--sec-accent);
+    --plan-soft: var(--sec-soft);
+    display: block;
+    padding: 0;
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--plan-color);
     border-radius: var(--radius-md);
     margin-bottom: 9px;
     background: var(--surface-2);
-    transition: transform 0.2s var(--ease-spring), opacity 0.25s, background-color 0.2s, border-color 0.2s;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    transition: transform 0.22s var(--ease-spring), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     animation: fadeUp 0.36s var(--ease-spring) both;
   }
-  .plan-row.dom-ALL { border-left-color: #7c3aed; }
-  .plan-row.dom-D1 { border-left-color: #5b5bf6; }
-  .plan-row.dom-D2 { border-left-color: #0284c7; }
-  .plan-row.dom-D3 { border-left-color: #d97706; }
-  .plan-row.dom-D4 { border-left-color: #059669; }
-  .plan-row:hover { transform: translateX(3px); }
-  .plan-row.done { opacity: 0.62; }
-  .plan-row input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--success);
-    cursor: pointer;
+  .plan-row.dom-ALL { --plan-color: #7c3aed; --plan-soft: rgba(124, 58, 237, 0.11); }
+  .plan-row.dom-D1  { --plan-color: #5b5bf6; --plan-soft: rgba(91, 91, 246, 0.11); }
+  .plan-row.dom-D2  { --plan-color: #0284c7; --plan-soft: rgba(2, 132, 199, 0.11); }
+  .plan-row.dom-D3  { --plan-color: #d97706; --plan-soft: rgba(217, 119, 6, 0.12); }
+  .plan-row.dom-D4  { --plan-color: #059669; --plan-soft: rgba(5, 150, 105, 0.11); }
+  [data-theme="dark"] .plan-row.dom-ALL { --plan-color: #c084fc; --plan-soft: rgba(192, 132, 252, 0.16); }
+  [data-theme="dark"] .plan-row.dom-D1  { --plan-color: #818cf8; --plan-soft: rgba(129, 140, 248, 0.16); }
+  [data-theme="dark"] .plan-row.dom-D2  { --plan-color: #38bdf8; --plan-soft: rgba(56, 189, 248, 0.16); }
+  [data-theme="dark"] .plan-row.dom-D3  { --plan-color: #fbbf24; --plan-soft: rgba(251, 191, 36, 0.16); }
+  [data-theme="dark"] .plan-row.dom-D4  { --plan-color: #34d399; --plan-soft: rgba(52, 211, 153, 0.16); }
+
+  .plan-row:hover {
+    transform: translateX(4px);
+    border-color: var(--plan-color);
+    background: var(--plan-soft);
+  }
+  .plan-row:active { transform: scale(0.985); }
+  .plan-row.is-open {
+    background: var(--plan-soft);
+    border-color: var(--plan-color);
+    box-shadow: 0 6px 20px var(--plan-soft);
+    transform: translateX(2px);
+  }
+  .plan-row.done {
+    background: var(--success-soft);
+    border-color: rgba(16, 185, 129, 0.45);
+    border-left-color: var(--success);
+  }
+  .plan-row.done.is-open {
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.18);
+  }
+  .plan-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 14px;
+  }
+  .plan-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: var(--plan-soft);
+    color: var(--plan-color);
+    border: 1.5px solid var(--plan-color);
     flex-shrink: 0;
+    transition: transform 0.24s var(--ease-spring), background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+  }
+  .plan-row.is-open .plan-badge {
+    background: var(--plan-color);
+    color: #fff;
+    transform: scale(1.06);
+  }
+  .plan-row.done .plan-badge {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .plan-title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+    font-size: 0.91rem;
+    line-height: 1.4;
+  }
+  .plan-chevron {
+    font-size: 0.85rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.3s var(--ease-spring), color 0.2s ease;
+  }
+  .plan-row.is-open .plan-chevron {
+    transform: rotate(180deg);
+    color: var(--plan-color);
+  }
+  .plan-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.32s var(--ease-spring), opacity 0.24s ease;
+  }
+  .plan-row.is-open .plan-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .plan-body-inner { overflow: hidden; }
+  .plan-desc {
+    padding: 0 14px 10px 53px;
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .plan-actions {
+    padding: 0 14px 12px 53px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   /* True 3D Flip Flashcard (Purple front / Emerald back) */
   .fc-scene {
     perspective: 1200px;
     margin-bottom: 18px;
+    transition: transform 0.24s var(--ease-spring);
   }
+  .fc-scene:hover { transform: translateY(-3px); }
   .fc-scene.q-card-next { animation: qSlideNext 0.3s var(--ease-spring) both; }
   .fc-scene.q-card-prev { animation: qSlidePrev 0.3s var(--ease-spring) both; }
   .fc-inner {
@@ -1024,6 +1144,10 @@
     --cs-grad: var(--sec-grad);
     overflow: hidden;
     animation: fadeUp 0.36s var(--ease-spring) both;
+  }
+  .cs-section:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
   }
   .cs-section::before {
     content: "";
@@ -1162,6 +1286,106 @@
     100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
   }
 
+  /* ==================== COMPACT SINGLE-SCREEN PRACTICE MODE ==================== */
+  body[data-section="practice"] main {
+    padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  }
+  .practice-filter-card {
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+  }
+  #tab-practice .filters {
+    gap: 7px;
+    margin-bottom: 0;
+    align-items: center;
+  }
+  #tab-practice .filters select,
+  #tab-practice .filters input[type="text"] {
+    padding: 6px 11px;
+    min-height: 34px;
+    font-size: 0.81rem;
+  }
+  #tab-practice .filters .search-input { flex: 1 1 150px; }
+  .p-counter-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--sec-accent);
+    background: var(--sec-soft);
+    border: 1px solid var(--sec-border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  #tab-practice #practiceContainer .card {
+    padding: 16px 20px;
+    margin-bottom: 8px;
+    border-radius: 20px;
+  }
+  #tab-practice .q-meta { margin-bottom: 10px; }
+  #tab-practice .q-en {
+    font-size: clamp(0.94rem, 1.25vw, 1.04rem);
+    line-height: 1.48;
+    margin-bottom: 8px;
+  }
+  #tab-practice .q-th {
+    font-size: clamp(0.84rem, 1.05vw, 0.91rem);
+    padding: 9px 13px;
+    margin-bottom: 12px;
+    line-height: 1.48;
+  }
+  #tab-practice .options-list {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 720px) {
+    #tab-practice .options-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+  }
+  #tab-practice .opt-item {
+    padding: 10px 13px;
+    min-height: 44px;
+    font-size: 0.89rem;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  #tab-practice .opt-key {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+  #tab-practice .explanation-box {
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  #tab-practice .action-bar .btn {
+    padding: 8px 16px;
+    min-height: 36px;
+    font-size: 0.85rem;
+  }
+  #tab-practice .shortcut-bar {
+    margin-top: 4px;
+    font-size: 0.74rem;
+    gap: 8px;
+  }
+  @media (max-height: 780px) and (min-width: 720px) {
+    body[data-section="practice"] .header-inner { padding: 6px 16px; }
+    body[data-section="practice"] main { padding: 8px 18px 12px; }
+    #tab-practice .practice-filter-card { padding: 8px 12px; margin-bottom: 8px; }
+    #tab-practice #practiceContainer .card { padding: 12px 16px; margin-bottom: 6px; }
+    #tab-practice .q-meta { margin-bottom: 7px; }
+    #tab-practice .q-en { margin-bottom: 6px; line-height: 1.42; }
+    #tab-practice .q-th { padding: 7px 11px; margin-bottom: 9px; line-height: 1.42; }
+    #tab-practice .options-list { gap: 7px; margin-bottom: 9px; }
+    #tab-practice .opt-item { padding: 8px 11px; min-height: 38px; font-size: 0.86rem; }
+    #tab-practice .explanation-box { padding: 9px 12px; margin-bottom: 9px; font-size: 0.84rem; }
+  }
+
   /* ==================== RESPONSIVE BREAKPOINTS ==================== */
   /* Tablet & Small Laptop (<= 980px) */
   @media (max-width: 980px) {
@@ -1217,8 +1441,9 @@
     .fc-actions-mid { grid-column: 1 / -1; order: -1; width: 100%; }
     .fc-actions-mid .btn { flex: 1; }
 
-    .plan-row { flex-wrap: wrap; gap: 10px; padding: 12px; }
-    .plan-row .btn { margin-left: auto; }
+    .plan-desc { padding: 0 14px 10px 14px; }
+    .plan-actions { padding: 0 14px 12px 14px; }
+    #tab-practice .p-counter-pill { grid-column: 1 / -1; text-align: center; }
 
     /* Convert Cheat Sheet tables into readable cards on phones */
     .cs-table { border: none; border-radius: 0; overflow: visible; }
@@ -1251,8 +1476,6 @@
   @media (max-width: 440px) {
     .grid-4 { grid-template-columns: 1fr; }
     .filters { grid-template-columns: 1fr; }
-    .theme-lbl { display: none; }
-    .icon-btn { padding: 7px 10px; }
     .mock-nav-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
     .mock-num { height: 34px; font-size: 0.76rem; }
   }
@@ -1285,6 +1508,7 @@
     </div>
     <nav class="nav-pill-wrap" id="mainNav">
       <div id="navSlider"></div>
+      <button class="icon-btn" id="themeBtn" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด"><span class="theme-ico">🌙</span></button>
       <button class="tab-btn active" data-tab="dashboard">📊 แผน 10 วัน</button>
       <button class="tab-btn" data-tab="practice">🎯 ฝึกทำข้อสอบ</button>
       <button class="tab-btn" data-tab="mock">⏱️ จำลองสอบ</button>
@@ -1292,9 +1516,6 @@
       <button class="tab-btn" data-tab="flashcards">🃏 Flashcards</button>
       <button class="tab-btn" data-tab="cheatsheet">📌 โพยสรุป</button>
     </nav>
-    <div style="display:flex; gap:6px; align-items:center;">
-      <button class="icon-btn" id="themeBtn" title="สลับโหมดสว่าง/มืด"><span class="theme-ico">🌙</span><span class="theme-lbl">โหมดมืด</span></button>
-    </div>
   </div>
 </header>
 
@@ -1322,7 +1543,7 @@
 
   <!-- ==================== TAB 2: PRACTICE ==================== -->
   <section id="tab-practice" class="panel">
-    <div class="card card-accent" style="padding:16px 20px;">
+    <div class="card card-accent practice-filter-card">
       <div class="filters">
         <select id="pDomain">
           <option value="ALL">ทุกหมวด (4 หมวด)</option>
@@ -1350,9 +1571,7 @@
         </select>
         <input type="text" id="pSearch" class="search-input" placeholder="🔍 ค้นหาคำสำคัญ เช่น Pareto, SLA, CPI..." />
         <button class="btn btn-outline btn-sm" id="pShuffleBtn">🔀 สลับข้อ</button>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.83rem; color:var(--muted);">
-        <span id="pCounter">พบ 0 ข้อ</span>
+        <span id="pCounter" class="p-counter-pill">พบ 0 ข้อ</span>
       </div>
     </div>
 
@@ -19082,9 +19301,10 @@ function applyTheme() {
   const btn = document.getElementById('themeBtn');
   if (btn) {
     const ico = btn.querySelector('.theme-ico');
-    const lbl = btn.querySelector('.theme-lbl');
     if (ico) ico.textContent = isDark ? '☀️' : '🌙';
-    if (lbl) lbl.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+    const label = isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด';
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
   }
 }
 
@@ -19155,6 +19375,8 @@ function updateBadges() {
 }
 
 // ==================== DASHBOARD ====================
+const openPlanDays = new Set();
+
 function renderDashboard() {
   const quizQs = QUESTIONS.filter(q => q.type !== 'matching');
   const total = quizQs.length;
@@ -19249,14 +19471,23 @@ function renderDashboard() {
   let planHtml = '';
   TEN_DAY_PLAN.forEach((p, idx) => {
     const checked = !!state.planDone[p.day];
+    const isOpen = openPlanDays.has(p.day);
     planHtml += `
-      <div class="plan-row dom-${p.domain} ${checked ? 'done' : ''}" style="animation-delay:${idx * 0.03}s">
-        <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePlan(${p.day}, this.checked)" />
-        <div style="flex:1; min-width:0;">
-          <div style="font-weight:700; font-size:0.92rem;">วันที่ ${p.day}: ${p.title}</div>
-          <div style="font-size:0.81rem; color:var(--muted);">${p.desc}</div>
+      <div class="plan-row dom-${p.domain} ${checked ? 'done' : ''} ${isOpen ? 'is-open' : ''}" style="animation-delay:${idx * 0.03}s" onclick="togglePlanCard(${p.day}, this)" role="button" tabindex="0" aria-expanded="${isOpen}">
+        <div class="plan-head">
+          <span class="plan-badge">${checked ? '✓' : p.day}</span>
+          <div class="plan-title">วันที่ ${p.day}: ${p.title}</div>
+          <span class="plan-chevron">▾</span>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="startDomainPractice('${p.domain}')">ลุย →</button>
+        <div class="plan-body">
+          <div class="plan-body-inner">
+            <div class="plan-desc">${p.desc}</div>
+            <div class="plan-actions">
+              <button class="btn ${checked ? 'btn-success' : 'btn-outline'} btn-sm" onclick="event.stopPropagation(); togglePlan(${p.day}, ${!checked})">${checked ? '✓ ทำเสร็จแล้ว (คลิกเพื่อยกเลิก)' : '✓ เช็กอินว่าทำเสร็จแล้ว'}</button>
+              <button class="btn btn-sm" onclick="event.stopPropagation(); startDomainPractice('${p.domain}')">🎯 ลุยหมวดนี้ →</button>
+            </div>
+          </div>
+        </div>
       </div>
     `;
   });
@@ -19272,6 +19503,16 @@ function renderDashboard() {
       if (ring) ring.style.strokeDashoffset = ring.dataset.targetOffset;
     });
   });
+}
+
+function togglePlanCard(day, el) {
+  const willOpen = !openPlanDays.has(day);
+  if (willOpen) openPlanDays.add(day);
+  else openPlanDays.delete(day);
+  if (el) {
+    el.classList.toggle('is-open', willOpen);
+    el.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  }
 }
 
 function togglePlan(day, val) {
